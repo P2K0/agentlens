@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/p2k0/agentlens/discussions
+    about: 对于一般性问题、疑惑或讨论，请使用 Discussions 而不是 Issues。
