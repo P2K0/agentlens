@@ -1,0 +1,41 @@
+{
+  "name": "@p2k0/agentlens-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentLens Browser Extension - Visual feedback toolkit for AI-assisted development",
+  "author": "p2k0",
+  "license": "MIT",
+  "homepage": "https://github.com/p2k0/agent-lens/tree/main/packages/extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/p2k0/agent-lens.git",
+    "directory": "packages/extension"
+  },
+  "bugs": {
+    "url": "https://github.com/p2k0/agent-lens/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "rm -rf dist && (pnpm run dev:settings & pnpm run dev:content & pnpm run dev:background)",
+    "dev:settings": "vite build --watch",
+    "dev:content": "TARGET=content vite build --watch",
+    "dev:background": "TARGET=background vite build --watch",
+    "build:content": "TARGET=content vite build",
+    "build:background": "TARGET=background vite build",
+    "build:settings": "vite build",
+    "build": "pnpm build:settings && pnpm build:content && pnpm build:background",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "ahooks": "^3.9.6",
+    "html2canvas": "^1.4.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.3.0",
+    "@types/chrome": "^0.0.260",
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.10"
+  }
+}
