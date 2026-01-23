@@ -4,6 +4,10 @@
   <p><strong>The Eyes of AI, The Hands of Developer.</strong></p>
 
   <p>
+    <a href="./README_zh-CN.md">中文</a> | <strong>English</strong>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/github/license/p2k0/agent-lens?style=for-the-badge&logo=mit&color=6366f1" alt="License" />
     <img src="https://img.shields.io/node/v/@p2k0/agentlens?style=for-the-badge&logo=node.js&color=06b6d4" alt="Node Version" />
     <img src="https://img.shields.io/github/stars/p2k0/agent-lens?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars" />
@@ -12,24 +16,24 @@
 
 ---
 
-## 🌟 什么是 AgentLens？
+## 🌟 What is AgentLens?
 
-**AgentLens** 是一个让 AI 开发助手“看得见”真实 UI 缺陷的工具。
-它通过浏览器扩展捕捉视觉上下文，并通过 MCP 协议实时同步给您的 AI (如 Cursor, Claude)，实现“标注即修复”。
+**AgentLens** is a tool that empowers AI development assistants to **"see"** real-world UI defects.
+It captures visual context via a browser extension and synchronizes it in real-time to your AI (like Cursor, Claude) through the **MCP (Model Context Protocol)**, enabling a **"Annotate to Fix"** workflow.
 
 ---
 
-## � 快速使用 (只需 1 分钟)
+## 🚀 Quick Start (In 1 Minute)
 
-无需本地编译，直接开始使用：
+No local compilation required. Start using it immediately:
 
-### 1. 安装扩展
+### 1. Install Extension
 
-- 下载本仓库，在 Chrome `chrome://extensions` 中以开发者模式加载 `packages/extension/dist`。
+- Download this repository and load `packages/extension/dist` in Chrome via `chrome://extensions` (Developer Mode).
 
-### 2. 配置 AI (MCP)
+### 2. Configure AI (MCP)
 
-在 **Claude Desktop** 或 **Cursor** 的设置中添加以下配置：
+Add the following configuration to your **Claude Desktop** or **Cursor** settings:
 
 ```json
 {
@@ -44,50 +48,50 @@
 
 ---
 
-## 🎮 视觉靶场 (Playground)
+## 🎮 Visual Playground
 
-我们在项目中内置了一个**视觉靶场** (`apps/example`)，你可以直接用来体验 AgentLens + MCP 的完整工作流：
+We have built-in a **Visual Playground** (`apps/example`) in the project, which you can use directly to experience the full AgentLens + MCP workflow:
 
-1. **启动靶场**：
-   在项目根目录运行：
+1. **Start the Playground**:
+   Run in the project root:
    ```bash
    pnpm dev
    ```
-   访问 [http://localhost:3000](http://localhost:3000)，你将看到一个包含预设 UI 问题的演示页面。
+   Visit [http://localhost:3000](http://localhost:3000), and you will see a demo page containing preset UI issues.
 
-2. **开始试炼**：
-   - 确保你的 AI 编辑器 (Cursor/Claude) 已配置好 MCP。
-   - 访问靶场页面，打开 AgentLens 扩展。
-   - 在页面上圈选任意元素并添加意见（例如：“这个按钮颜色不对”）。
-   - 回到编辑器，向 AI 发送指令：**“修复我刚刚在页面上标注的问题”**。
-   - 体验 AI 自动读取视觉上下文并准确修复代码的魔法！
-
----
-
-## ✨ 核心特性
-
-- 🎯 **直观标注**：像在 Figma 中评论一样圈选 UI 问题。
-- 🤖 **原生 MCP**：与 AI 助手无缝同步，无需手动复制粘贴。
-- 📸 **视觉增强**：AI 能直接看到问题发生时的 DOM 与快照。
-- ⚡ **自动修复**：AI 自动定位源码并生成修复 PR。
+2. **Start the Trial**:
+   - Ensure your AI editor (Cursor/Claude) has MCP configured.
+   - Limit the Playground page and open the AgentLens extension.
+   - Circle any element on the page and add comments (e.g., "This button color is wrong").
+   - Go back to the editor and send a command to AI: **"Fix the issues I just annotated on the page"**.
+   - Experience the magic of AI automatically reading visual contexts and accurately fixing code!
 
 ---
 
-## 📂 开发者指南 (参与贡献)
+## ✨ Core Features
 
-如果您想在本机运行完整环境或进行二次开发：
+- 🎯 **Intuitive Annotation**: Circle UI issues just like commenting in Figma.
+- 🤖 **Native MCP**: Seamless synchronization with AI assistants without manual copy-pasting.
+- 📸 **Visual Enhancement**: AI can directly see the DOM and snapshot when the issue occurs.
+- ⚡ **Auto-Fix**: AI automatically locates source code and generates fix PRs.
+
+---
+
+## 📂 Development Guide (Contributing)
+
+If you want to run the full environment locally or perform secondary development:
 
 ```bash
 pnpm install
 pnpm run build
-# 启动 MCP 侧边栏
+# Start MCP Sidecar
 cd packages/mcp && pnpm run sidecar
 ```
 
 ---
 
-## 📄 开源协议
+## 📄 License
 
-本项目采用 [Apache License 2.0](LICENSE) 协议。
+This project is licensed under the [Apache License 2.0](LICENSE).
 
 ---
