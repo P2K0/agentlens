@@ -1,0 +1,38 @@
+{
+  "name": "@p2k0/agentlens-mcp",
+  "version": "0.1.0",
+  "description": "AgentLens MCP Server - Local bridge between browser extension and AI assistants",
+  "author": "p2k0",
+  "license": "MIT",
+  "homepage": "https://github.com/p2k0/agent-lens/tree/main/packages/mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/p2k0/agent-lens.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/p2k0/agent-lens/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "agentlens-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "sidecar": "node dist/sidecar-bin.js",
+    "inspect": "npx @anthropic-ai/mcp-inspector node dist/index.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "fastmcp": "^3.29.0",
+    "zod": "^3.22.4"
+  }
+}
