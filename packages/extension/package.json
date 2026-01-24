@@ -4,7 +4,7 @@
   "private": true,
   "description": "AgentLens Browser Extension - Visual feedback toolkit for AI-assisted development",
   "author": "p2k0",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/p2k0/agentlens/tree/main/packages/extension#readme",
   "repository": {
     "type": "git",
