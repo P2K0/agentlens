@@ -8,9 +8,13 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/github/license/p2k0/agent-lens?style=for-the-badge&logo=mit&color=6366f1" alt="License" />
+    <img src="https://img.shields.io/github/license/p2k0/agentlens?style=for-the-badge&logo=mit&color=6366f1" alt="License" />
     <img src="https://img.shields.io/node/v/@p2k0/agentlens?style=for-the-badge&logo=node.js&color=06b6d4" alt="Node Version" />
-    <img src="https://img.shields.io/github/stars/p2k0/agent-lens?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars" />
+    <img src="https://img.shields.io/github/stars/p2k0/agentlens?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars" />
+  </p>
+  <p>
+    <a href="https://agentlens-docs.vercel.app">📚 Documentation</a> &nbsp; | &nbsp;
+    <a href="https://agentlens-example.vercel.app">🎮 Online Demo</a>
   </p>
 </div>
 
@@ -54,10 +58,12 @@ We have built-in a **Visual Playground** (`apps/example`) in the project, which 
 
 1. **Start the Playground**:
    Run in the project root:
+
    ```bash
    pnpm dev
    ```
-   Visit [http://localhost:3000](http://localhost:3000), and you will see a demo page containing preset UI issues.
+
+   Visit the online demo [https://agentlens-example.vercel.app](https://agentlens-example.vercel.app) or locally at [http://localhost:3000](http://localhost:3000), and you will see a demo page containing preset UI issues.
 
 2. **Start the Trial**:
    - Ensure your AI editor (Cursor/Claude) has MCP configured.

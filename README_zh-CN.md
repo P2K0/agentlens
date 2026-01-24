@@ -8,9 +8,13 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/github/license/p2k0/agent-lens?style=for-the-badge&logo=mit&color=6366f1" alt="License" />
+    <img src="https://img.shields.io/github/license/p2k0/agentlens?style=for-the-badge&logo=mit&color=6366f1" alt="License" />
     <img src="https://img.shields.io/node/v/@p2k0/agentlens?style=for-the-badge&logo=node.js&color=06b6d4" alt="Node Version" />
-    <img src="https://img.shields.io/github/stars/p2k0/agent-lens?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars" />
+    <img src="https://img.shields.io/github/stars/p2k0/agentlens?style=for-the-badge&logo=github&color=8b5cf6" alt="Stars" />
+  </p>
+  <p>
+    <a href="https://agentlens-docs.vercel.app">📚 在线文档</a> &nbsp; | &nbsp;
+    <a href="https://agentlens-example.vercel.app">🎮 在线演示</a>
   </p>
 </div>
 
@@ -54,10 +58,12 @@
 
 1. **启动靶场**：
    在项目根目录运行：
+
    ```bash
    pnpm dev
    ```
-   访问 [http://localhost:3000](http://localhost:3000)，你将看到一个包含预设 UI 问题的演示页面。
+
+   访问在线演示 [https://agentlens-example.vercel.app](https://agentlens-example.vercel.app) 或本地 [http://localhost:3000](http://localhost:3000)，你将看到一个包含预设 UI 问题的演示页面。
 
 2. **开始试炼**：
    - 确保你的 AI 编辑器 (Cursor/Claude) 已配置好 MCP。

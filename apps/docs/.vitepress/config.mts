@@ -30,7 +30,7 @@ export default defineConfig({
         ],
 
         socialLinks: [
-            { icon: 'github', link: 'https://github.com/p2k0/agent-lens' }
+            { icon: 'github', link: 'https://github.com/p2k0/agentlens' }
         ],
 
         footer: {

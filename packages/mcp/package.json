@@ -4,14 +4,14 @@
   "description": "AgentLens MCP Server - Local bridge between browser extension and AI assistants",
   "author": "p2k0",
   "license": "MIT",
-  "homepage": "https://github.com/p2k0/agent-lens/tree/main/packages/mcp#readme",
+  "homepage": "https://github.com/p2k0/agentlens/tree/main/packages/mcp#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/p2k0/agent-lens.git",
+    "url": "git+https://github.com/p2k0/agentlens.git",
     "directory": "packages/mcp"
   },
   "bugs": {
-    "url": "https://github.com/p2k0/agent-lens/issues"
+    "url": "https://github.com/p2k0/agentlens/issues"
   },
   "type": "module",
   "main": "dist/index.js",

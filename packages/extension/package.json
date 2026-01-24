@@ -5,14 +5,14 @@
   "description": "AgentLens Browser Extension - Visual feedback toolkit for AI-assisted development",
   "author": "p2k0",
   "license": "MIT",
-  "homepage": "https://github.com/p2k0/agent-lens/tree/main/packages/extension#readme",
+  "homepage": "https://github.com/p2k0/agentlens/tree/main/packages/extension#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/p2k0/agent-lens.git",
+    "url": "git+https://github.com/p2k0/agentlens.git",
     "directory": "packages/extension"
   },
   "bugs": {
-    "url": "https://github.com/p2k0/agent-lens/issues"
+    "url": "https://github.com/p2k0/agentlens/issues"
   },
   "type": "module",
   "scripts": {

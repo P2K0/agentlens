@@ -33,7 +33,7 @@
 
 如果您想修改 AgentLens 的源码或添加新功能：
 
-1. **克隆仓库**: `git clone https://github.com/p2k0/agent-lens.git`
+1. **克隆仓库**: `git clone https://github.com/p2k0/agentlens.git`
 2. **安装依赖**: `pnpm install`
 3. **构建全部**: `pnpm run build`
 4. **启动开发模式**: `pnpm run dev`

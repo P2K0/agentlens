@@ -5,22 +5,26 @@
   "description": "AI-assisted web development visual feedback toolkit",
   "author": "p2k0",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/p2k0/agent-lens#readme",
+  "homepage": "https://github.com/p2k0/agentlens#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/p2k0/agent-lens.git"
+    "url": "git+https://github.com/p2k0/agentlens.git"
   },
   "bugs": {
-    "url": "https://github.com/p2k0/agent-lens/issues"
+    "url": "https://github.com/p2k0/agentlens/issues"
   },
   "scripts": {
     "bootstrap": "pnpm i",
     "build": "pnpm -r build",
+    "build:extension": "pnpm --filter @p2k0/agentlens-extension run build",
+    "build:mcp": "pnpm --filter @p2k0/agentlens-mcp run build",
+    "build:docs": "pnpm --filter @p2k0/agentlens-docs run build",
+    "build:example": "pnpm --filter @p2k0/agentlens-example run build",
     "dev": "pnpm -r --parallel --filter=!@p2k0/agentlens-mcp dev",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "release": "pnpm run build && changeset publish",
+    "release": "pnpm --filter @p2k0/agentlens-mcp run build && changeset publish",
     "prepare": "husky"
   },
   "devDependencies": {
