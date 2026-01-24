@@ -7,5 +7,9 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@p2k0/agentlens-extension", "@p2k0/agentlens-docs", "@p2k0/agentlens-example"]
+  "ignore": ["@p2k0/agentlens-docs", "@p2k0/agentlens-example", "@p2k0/agentlens-mcp"],
+  "privatePackages": {
+    "version": true,
+    "tag": true
+  }
 }

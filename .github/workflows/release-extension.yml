@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+      - '@p2k0/agentlens-extension@*'
 
 permissions:
   contents: write
@@ -33,12 +34,24 @@ jobs:
           cd packages/extension
           pnpm run build
 
+      - name: Build MCP
+        run: |
+          cd packages/mcp
+          pnpm run build
+
       - name: Zip Extension
         run: |
           cd packages/extension/dist
           zip -r ../../../extension-release.zip .
 
+      - name: Zip MCP
+        run: |
+          cd packages/mcp
+          zip -r ../../../mcp-release.zip dist package.json
+
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          files: extension-release.zip
+          files: |
+            extension-release.zip
+            mcp-release.zip
