@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": ["@p2k0/agentlens-extension", "@p2k0/agentlens-docs", "@p2k0/agentlens-example"]
 }
