@@ -42,16 +42,16 @@ jobs:
       - name: Zip Extension
         run: |
           cd packages/extension/dist
-          zip -r ../../../extension-release.zip .
+          zip -r ../../../agentlens-extension-release.zip .
 
       - name: Zip MCP
         run: |
           cd packages/mcp
-          zip -r ../../../mcp-release.zip dist package.json
+          zip -r ../../../agentlens-mcp-release.zip dist package.json README.md README_zh-CN.md
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            extension-release.zip
-            mcp-release.zip
+            agentlens-extension-release.zip
+            agentlens-mcp-release.zip
