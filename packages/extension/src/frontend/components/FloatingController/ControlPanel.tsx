@@ -1,65 +1,74 @@
+import { ClearIcon, ExportIcon, InspectIcon } from '@/frontend/assets/Icons'
+import { Logo } from '@/frontend/assets/Logo'
+import en from '@/frontend/locales/en.json'
+import { ConnectionStatus, type ServerStatus } from '@/frontend/types'
 import React from 'react'
 import ActionButton from './base/ActionButton'
-import Icon from './base/Icon'
 
 interface ControlPanelProps {
-    isOpen: boolean
-    isInspecting: boolean
-    annotationCount: number
-    onToggleInspector: () => void
-    onExportMarkdown: () => void
-    onClearAll: () => void
-    onOpenList: () => void
-    onClose: () => void
+	isOpen: boolean
+	isInspecting: boolean
+	annotationCount: number
+	onToggleInspector: () => void
+	onExportMarkdown: () => void
+	onClearAll: () => void
+	onOpenList: () => void
+	onOpenSettings: () => void
+	connectionStatus?: ConnectionStatus
+	serverStatus?: ServerStatus
+	t: typeof en.controlPanel
 }
 
 const ControlPanel: React.FC<ControlPanelProps> = ({
-    isOpen,
-    isInspecting,
-    annotationCount,
-    onToggleInspector,
-    onExportMarkdown,
-    onClearAll,
-    onOpenList,
+	isOpen,
+	isInspecting,
+	annotationCount,
+	onToggleInspector,
+	onExportMarkdown,
+	onClearAll,
+	onOpenList,
+	// onOpenSettings,
+	connectionStatus,
+	serverStatus,
+	t,
 }) => {
-    return (
-        <div className={`ag-control-panel ${isOpen ? 'ag-control-panel--open' : ''}`}>
-            <div className="ag-panel-header">
-                <div className="ag-panel-title">
-                    <Icon name="logo" className="ag-panel-logo" />
-                    <span>AgentLens</span>
-                </div>
-            </div>
-            <div className="ag-panel-action-list">
-                <ActionButton
-                    icon="inspect"
-                    label="标注"
-                    active={isInspecting}
-                    onClick={onToggleInspector}
-                    title="开启元素选择模式"
-                />
-                <ActionButton
-                    icon="list"
-                    label="列表"
-                    badge={annotationCount > 0 ? annotationCount : undefined}
-                    onClick={onOpenList}
-                    title="查看所有标注详情"
-                />
-                <ActionButton
-                    icon="export"
-                    label="导出"
-                    onClick={onExportMarkdown}
-                    title="导出为 Markdown 并复制到剪贴板"
-                />
-                <ActionButton
-                    icon="clear"
-                    label="清空"
-                    onClick={onClearAll}
-                    title="清除所有标注"
-                />
-            </div>
-        </div>
-    )
+	return (
+		<div className={`ag-control-panel ${isOpen ? 'ag-control-panel--open' : ''}`}>
+			<div className="ag-panel-header">
+				<div className="ag-panel-title">
+					<Logo className="ag-panel-logo" />
+				</div>
+				<div className="ag-status-container">
+					<div className={`ag-status-dot ag-status-dot--${connectionStatus || ConnectionStatus.Disconnected}`} />
+					<span className="ag-status-text">
+						{connectionStatus === ConnectionStatus.Connected
+							? t.connected.replace('{port}', String(serverStatus?.port || ''))
+							: t.disconnected}
+					</span>
+				</div>
+			</div>
+			<div className="ag-panel-action-list">
+				<ActionButton
+					icon={<InspectIcon />}
+					label={t.inspect}
+					active={isInspecting}
+					onClick={onToggleInspector}
+					title={t.tooltipInspect}
+					badge={annotationCount > 0 ? annotationCount : undefined}
+					onBadgeClick={onOpenList}
+				/>
+
+				<ActionButton icon={<ExportIcon />} label={t.export} onClick={onExportMarkdown} title={t.tooltipExport} />
+				<ActionButton icon={<ClearIcon />} label={t.clear} onClick={onClearAll} title={t.tooltipClear} />
+				{/* <ActionButton
+					icon={<SettingsIcon />}
+					label={t.settings}
+					onClick={onOpenSettings}
+					title={t.tooltipSettings}
+				/> */}
+			</div>
+		</div>
+	)
 }
 
 export default ControlPanel

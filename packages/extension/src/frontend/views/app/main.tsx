@@ -1,16 +1,13 @@
-import React from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
-import styles from './styles.css?inline'
-
+import styles from './styles.scss?inline'
+import { logger } from '@/frontend/utils/logger'
 
 function createShadowContainer(): ShadowRoot {
+	const host = document.createElement('agentlens-root')
+	host.id = 'agentlens-extension-host'
 
-  const host = document.createElement('agentlens-root')
-  host.id = 'agentlens-extension-host'
-
-
-  host.style.cssText = `
+	host.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -20,32 +17,25 @@ function createShadowContainer(): ShadowRoot {
     pointer-events: none;
   `
 
-  document.documentElement.appendChild(host)
+	document.documentElement.appendChild(host)
 
+	const shadow = host.attachShadow({ mode: 'open' })
+	const styleSheet = document.createElement('style')
+	styleSheet.textContent = styles || ''
+	shadow.appendChild(styleSheet)
 
-  const shadow = host.attachShadow({ mode: 'open' })
-
-
-  const styleSheet = document.createElement('style')
-  styleSheet.textContent = styles
-  shadow.appendChild(styleSheet)
-
-  return shadow
+	return shadow
 }
 
-
 function init() {
+	if (document.getElementById('agentlens-extension-host')) {
+		return
+	}
 
-  if (document.getElementById('agentlens-extension-host')) {
-    return
-  }
-
-  const shadow = createShadowContainer()
-
-
-  const container = document.createElement('div')
-  container.id = 'agentlens-app'
-  container.style.cssText = `
+	const shadow = createShadowContainer()
+	const container = document.createElement('div')
+	container.id = 'agentlens-app'
+	container.style.cssText = `
     position: fixed;
     top: 0;
     left: 0;
@@ -53,18 +43,16 @@ function init() {
     height: 100vh;
     pointer-events: none;
   `
-  shadow.appendChild(container)
+	shadow.appendChild(container)
 
+	const root = createRoot(container)
+	root.render(<App />)
 
-  const root = createRoot(container)
-  root.render(<App />)
-
-  console.log('[AgentLens] Content script injected with Shadow DOM')
+	logger.log('Content script injected with Shadow DOM')
 }
 
-
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init)
+	document.addEventListener('DOMContentLoaded', init)
 } else {
-  init()
+	init()
 }

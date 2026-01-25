@@ -5,7 +5,7 @@ import 'virtual:uno.css'
 
 const root = createRoot(document.getElementById('root')!)
 root.render(
-    <React.StrictMode>
-        <Settings />
-    </React.StrictMode>
+	<React.StrictMode>
+		<Settings />
+	</React.StrictMode>,
 )
