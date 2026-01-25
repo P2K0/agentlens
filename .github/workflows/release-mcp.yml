@@ -1,0 +1,47 @@
+name: Release MCP
+
+on:
+  push:
+    tags:
+      - '@p2k0/agentlens-mcp@*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Use Node.js 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build MCP
+        run: |
+          cd packages/mcp
+          pnpm run build
+
+      - name: Zip MCP
+        run: |
+          cd packages/mcp && zip -r ../../agentlens-mcp.zip dist package.json README.md README_zh-CN.md || cd packages/mcp && zip -r ../../agentlens-mcp.zip dist package.json README.md
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-mcp@')
+        with:
+          files: agentlens-mcp.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

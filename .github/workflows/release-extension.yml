@@ -3,7 +3,6 @@ name: Release Extension
 on:
   push:
     tags:
-      - 'v*'
       - '@p2k0/agentlens-extension@*'
 
 permissions:
@@ -34,24 +33,15 @@ jobs:
           cd packages/extension
           pnpm run build
 
-      - name: Build MCP
-        run: |
-          cd packages/mcp
-          pnpm run build
-
       - name: Zip Extension
         run: |
-          cd packages/extension/dist
-          zip -r ../../../agentlens-extension-release.zip .
-
-      - name: Zip MCP
-        run: |
-          cd packages/mcp
-          zip -r ../../../agentlens-mcp-release.zip dist package.json README.md README_zh-CN.md
+          cd packages/extension/dist && zip -r ../../../agentlens-extension.zip .
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-extension@')
         with:
-          files: |
-            agentlens-extension-release.zip
-            agentlens-mcp-release.zip
+          files: agentlens-extension.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

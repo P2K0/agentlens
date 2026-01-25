@@ -43,8 +43,8 @@ jobs:
           # This expects you to have a script called "release" in your root package.json
           # that runs "pnpm build && changeset publish"
           publish: pnpm run release
-          commit: 'chore(release): version packages'
-          title: 'chore(release): version packages'
+          commit: 'release: version packages'
+          title: 'release: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
