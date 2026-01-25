@@ -1,6 +1,6 @@
 {
 	"name": "@p2k0/agentlens-extension",
-	"version": "1.0.0",
+	"version": "3.0.0",
 	"private": true,
 	"description": "AgentLens Browser Extension - Visual feedback toolkit for AI-assisted development",
 	"author": "p2k0",
