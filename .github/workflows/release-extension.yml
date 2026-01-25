@@ -35,13 +35,15 @@ jobs:
 
       - name: Zip Extension
         run: |
-          cd packages/extension/dist && zip -r ../../../agentlens-extension.zip .
+          VERSION=${GITHUB_REF#refs/tags/@p2k0/agentlens-extension@}
+          cd packages/extension/dist
+          zip -r "${{ github.workspace }}/agentlens-extension-${VERSION}.zip" .
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-extension@')
         with:
-          files: agentlens-extension.zip
+          files: agentlens-extension-*.zip
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
