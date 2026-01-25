@@ -1,6 +1,6 @@
 {
 	"name": "@p2k0/agentlens-mcp",
-	"version": "1.0.0",
+	"version": "2.0.0",
 	"description": "AgentLens MCP Server - Local bridge between browser extension and AI assistants",
 	"author": "p2k0",
 	"license": "Apache-2.0",
