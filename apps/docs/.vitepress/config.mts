@@ -3,10 +3,9 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
 	srcDir: 'src',
-	base: '/',
 	rewrites: {
-		'locales/zh/:path(.*)': 'zh/:path',
-		'locales/en/:path(.*)': 'en/:path',
+		'locales/zh/:rest(.*)': 'zh/:rest',
+		'locales/en/:rest(.*)': 'en/:rest',
 	},
 	title: 'AgentLens',
 	description: 'AI Assisted Web Development Feedback Tool',
