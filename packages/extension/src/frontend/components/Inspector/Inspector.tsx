@@ -1,130 +1,119 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
+import { logger } from '@/frontend/utils/logger'
+import { DOM_ELEMENT_IDS, UI_CLASSES } from '@/shared/constants'
+import { useEventListener, useKeyPress } from 'ahooks'
 
 interface InspectorProps {
-  onElementSelect: (element: Element, rect: DOMRect) => void
+	onElementSelect: (element: Element, rect: DOMRect) => void
 }
 
 const Inspector: React.FC<InspectorProps> = ({ onElementSelect }) => {
-  const [hoveredElement, setHoveredElement] = useState<Element | null>(null)
-  const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null)
-  const [infoPosition, setInfoPosition] = useState({ x: 0, y: 0 })
-  const containerRef = useRef<HTMLDivElement>(null)
+	const [hoveredElement, setHoveredElement] = useState<Element | null>(null)
+	const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null)
+	const containerRef = useRef<HTMLDivElement>(null)
 
-  const getShadowHost = useCallback(() => {
-    return document.getElementById('agentlens-extension-host')
-  }, [])
+	const getShadowHost = useCallback(() => {
+		return document.getElementById(DOM_ELEMENT_IDS.EXTENSION_HOST)
+	}, [])
 
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
-      const target = e.target as Element
-      const shadowHost = getShadowHost()
+	useEventListener(
+		'mousemove',
+		(e: MouseEvent) => {
+			const target = e.target as Element
+			const shadowHost = getShadowHost()
 
-      if (shadowHost?.contains(target) || target === shadowHost) {
-        return
-      }
+			if (shadowHost?.contains(target) || target === shadowHost) {
+				return
+			}
 
-      setHoveredElement(target)
-      const rect = target.getBoundingClientRect()
-      setHighlightRect(rect)
+			setHoveredElement(target)
+			const rect = target.getBoundingClientRect()
+			setHighlightRect(rect)
+		},
+		{ capture: true },
+	)
 
-      let x = e.clientX + 15
-      let y = e.clientY + 15
+	useEventListener(
+		'click',
+		(e: MouseEvent) => {
+			const target = e.target as Element
+			const shadowHost = getShadowHost()
 
-      if (x + 250 > window.innerWidth) {
-        x = e.clientX - 260
-      }
-      if (y + 100 > window.innerHeight) {
-        y = e.clientY - 110
-      }
+			if (shadowHost?.contains(target) || target === shadowHost) {
+				return
+			}
 
-      setInfoPosition({ x, y })
-    },
-    [getShadowHost],
-  )
+			e.preventDefault()
+			e.stopPropagation()
 
-  const handleClick = useCallback(
-    (e: MouseEvent) => {
-      const target = e.target as Element
-      const shadowHost = getShadowHost()
+			if (hoveredElement) {
+				const rect = hoveredElement.getBoundingClientRect()
+				logger.info('Inspector element selected:', hoveredElement.tagName.toLowerCase(), {
+					id: hoveredElement.id,
+					classes: hoveredElement.className,
+				})
+				onElementSelect(hoveredElement, rect)
+			}
+		},
+		{ capture: true },
+	)
 
-      if (shadowHost?.contains(target) || target === shadowHost) {
-        return
-      }
+	useKeyPress('esc', () => {
+		setHoveredElement(null)
+		setHighlightRect(null)
+	})
 
-      e.preventDefault()
-      e.stopPropagation()
+	useEffect(() => {
+		document.body.style.cursor = 'crosshair'
+		return () => {
+			document.body.style.cursor = ''
+		}
+	}, [])
 
-      if (hoveredElement) {
-        const rect = hoveredElement.getBoundingClientRect()
-        onElementSelect(hoveredElement, rect)
-      }
-    },
-    [hoveredElement, onElementSelect, getShadowHost],
-  )
+	if (!highlightRect || !hoveredElement) {
+		return null
+	}
 
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      setHoveredElement(null)
-      setHighlightRect(null)
-    }
-  }, [])
+	const tagName = hoveredElement.tagName.toLowerCase()
+	const className =
+		hoveredElement.className && typeof hoveredElement.className === 'string'
+			? hoveredElement.className.split(' ').slice(0, 2).join('.')
+			: ''
+	const id = hoveredElement.id ? `#${hoveredElement.id}` : ''
 
-  useEffect(() => {
-    document.addEventListener('mousemove', handleMouseMove, true)
-    document.addEventListener('click', handleClick, true)
-    document.addEventListener('keydown', handleKeyDown, true)
+	const isAtTop = highlightRect.y < 30
+	const panelStyle: React.CSSProperties = {
+		left: highlightRect.x,
+		top: highlightRect.y,
+		transform: isAtTop ? 'translateY(0)' : 'translateY(-100%)',
+		borderTopLeftRadius: isAtTop ? 0 : 4,
+		borderBottomLeftRadius: isAtTop ? 4 : 0,
+	}
 
-    document.body.style.cursor = 'crosshair'
+	return (
+		<div ref={containerRef}>
+			<div
+				className={UI_CLASSES.HIGHLIGHT_OVERLAY}
+				style={{
+					left: highlightRect.x,
+					top: highlightRect.y,
+					width: highlightRect.width,
+					height: highlightRect.height,
+				}}
+			/>
 
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove, true)
-      document.removeEventListener('click', handleClick, true)
-      document.removeEventListener('keydown', handleKeyDown, true)
-      document.body.style.cursor = ''
-    }
-  }, [handleMouseMove, handleClick, handleKeyDown])
-
-  if (!highlightRect || !hoveredElement) {
-    return null
-  }
-
-  const tagName = hoveredElement.tagName.toLowerCase()
-  const className =
-    hoveredElement.className && typeof hoveredElement.className === 'string'
-      ? hoveredElement.className.split(' ').slice(0, 2).join('.')
-      : ''
-  const id = hoveredElement.id ? `#${hoveredElement.id}` : ''
-
-  return (
-    <div ref={containerRef}>
-      <div
-        className="ag-highlight-overlay"
-        style={{
-          left: highlightRect.x,
-          top: highlightRect.y,
-          width: highlightRect.width,
-          height: highlightRect.height,
-        }}
-      />
-
-      <div
-        className="ag-info-panel"
-        style={{
-          left: infoPosition.x,
-          top: infoPosition.y,
-        }}
-      >
-        <div>
-          <span className="ag-info-panel__tag">&lt;{tagName}&gt;</span>
-          {id && <span style={{ color: '#22c55e' }}>{id}</span>}
-        </div>
-        {className && <div className="ag-info-panel__selector">.{className}</div>}
-        <div className="ag-info-panel__dimensions">
-          {Math.round(highlightRect.width)} × {Math.round(highlightRect.height)}
-        </div>
-      </div>
-    </div>
-  )
+			<div className={UI_CLASSES.INFO_PANEL} style={panelStyle}>
+				<div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+					<span className={`${UI_CLASSES.INFO_PANEL}__tag`}>{tagName}</span>
+					{id && <span style={{ color: '#fbbf24' }}>{id}</span>}
+					{className && <span className={`${UI_CLASSES.INFO_PANEL}__selector`}>.{className}</span>}
+				</div>
+				<div className={`${UI_CLASSES.INFO_PANEL}__dimensions`}>
+					{Math.round(highlightRect.width)} × {Math.round(highlightRect.height)}
+				</div>
+			</div>
+		</div>
+	)
 }
 
 export default Inspector

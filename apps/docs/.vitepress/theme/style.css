@@ -1,229 +1,237 @@
 :root {
-  --vp-c-brand-1: #6366f1;
-  --vp-c-brand-2: #818cf8;
-  --vp-c-brand-3: #4f46e5;
-  --vp-c-brand-next: #10b981;
-  --vp-c-brand-soft: rgba(99, 102, 241, 0.12);
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #6366f1 10%, #a855f7 50%, #10b981 90%);
-  --vp-home-hero-image-filter: drop-shadow(0 0 100px rgba(99, 102, 241, 0.4));
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.3);
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-soft: #f9f9f9;
-  --vp-c-bg-mute: #f1f1f1;
+	--vp-c-brand-1: #6366f1;
+	--vp-c-brand-2: #818cf8;
+	--vp-c-brand-3: #4f46e5;
+	--vp-c-brand-next: #10b981;
+	--vp-c-brand-soft: rgba(99, 102, 241, 0.12);
+	--vp-home-hero-name-color: transparent;
+	--vp-home-hero-name-background: linear-gradient(135deg, #6366f1 10%, #a855f7 50%, #10b981 90%);
+	--vp-home-hero-image-filter: drop-shadow(0 0 100px rgba(99, 102, 241, 0.4));
+	--glass-bg: rgba(255, 255, 255, 0.7);
+	--glass-border: rgba(255, 255, 255, 0.3);
+	--vp-c-bg: #ffffff;
+	--vp-c-bg-soft: #f9f9f9;
+	--vp-c-bg-mute: #f1f1f1;
 }
 
 .dark {
-  --vp-c-brand-1: #818cf8;
-  --vp-c-brand-2: #c4b5fd;
-  --vp-c-brand-3: #6366f1;
-  --vp-home-hero-name-background: linear-gradient(135deg, #818cf8 10%, #c084fc 50%, #34d399 90%);
-  --vp-home-hero-image-filter: drop-shadow(0 0 120px rgba(129, 140, 248, 0.25));
-  --glass-bg: rgba(20, 20, 25, 1);
-  --glass-border: transparent;
-  --vp-c-bg: #141419;
-  --vp-c-bg-soft: #141419;
-  --vp-c-bg-mute: #1e1e24;
-  --vp-c-divider: transparent !important;
-  --vp-c-gutter: transparent !important;
-  --vp-c-border: transparent !important;
+	--vp-c-brand-1: #818cf8;
+	--vp-c-brand-2: #c4b5fd;
+	--vp-c-brand-3: #6366f1;
+	--vp-home-hero-name-background: linear-gradient(135deg, #818cf8 10%, #c084fc 50%, #34d399 90%);
+	--vp-home-hero-image-filter: drop-shadow(0 0 120px rgba(129, 140, 248, 0.25));
+	--glass-bg: rgba(20, 20, 25, 1);
+	--glass-border: transparent;
+	--vp-c-bg: #141419;
+	--vp-c-bg-soft: #141419;
+	--vp-c-bg-mute: #1e1e24;
+	--vp-c-divider: transparent !important;
+	--vp-c-gutter: transparent !important;
+	--vp-c-border: transparent !important;
 }
 
 html,
 body {
-  overflow-x: hidden;
-  width: 100%;
+	overflow-x: hidden;
+	width: 100%;
 }
 
 body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 .VPNavBar {
-  background-color: var(--vp-c-bg) !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
+	background-color: var(--vp-c-bg) !important;
+	border-bottom: none !important;
+	box-shadow: none !important;
 }
 
 .VPNavBarContainer {
-  border-bottom: none !important;
+	border-bottom: none !important;
 }
 
 .VPSidebar {
-  background-color: var(--vp-c-bg) !important;
-  border-right: none !important;
+	background-color: var(--vp-c-bg) !important;
+	border-right: none !important;
 }
 
 .VPNavBarTitle .logo {
-  height: 30px;
-  margin-right: 12px;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+	height: 30px;
+	margin-right: 12px;
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .VPNavBarTitle:hover .logo {
-  transform: scale(1.1) rotate(-5deg);
+	transform: scale(1.1) rotate(-5deg);
 }
 
 .VPHero .action .VPButton.brand {
-  border: none;
-  background: linear-gradient(135deg, var(--vp-c-brand-1), var(--vp-c-brand-3));
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-  transition: all 0.3s ease;
+	border: none;
+	background: linear-gradient(135deg, var(--vp-c-brand-1), var(--vp-c-brand-3));
+	box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+	transition: all 0.3s ease;
 }
 
 .VPHero .action .VPButton.brand:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
 }
 
 .VPSidebarItem .caret {
-  display: none !important;
+	display: none !important;
 }
 
-.VPSidebarItem.collapsible>.item {
-  cursor: default !important;
-  pointer-events: none !important;
+.VPSidebarItem.collapsible > .item {
+	cursor: default !important;
+	pointer-events: none !important;
 }
 
 .VPFeature {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05) !important;
-  background-color: rgba(255, 255, 255, 0.03) !important;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.05) !important;
+	background-color: rgba(255, 255, 255, 0.03) !important;
+	transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
 .VPFeature::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
-  transform: skewX(-20deg);
-  transition: none;
-  pointer-events: none;
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+	transform: skewX(-20deg);
+	transition: none;
+	pointer-events: none;
 }
 
 .VPFeature:hover {
-  transform: translateY(-5px);
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  border-color: var(--vp-c-brand-1) !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4),
-              0 0 20px rgba(99, 102, 241, 0.2) !important;
+	transform: translateY(-5px);
+	background-color: rgba(255, 255, 255, 0.06) !important;
+	border-color: var(--vp-c-brand-1) !important;
+	box-shadow:
+		0 10px 40px rgba(0, 0, 0, 0.4),
+		0 0 20px rgba(99, 102, 241, 0.2) !important;
 }
 
 .VPFeature:hover::before {
-  animation: shine 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+	animation: shine 0.75s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes shine {
-  0% {
-    left: -100%;
-  }
-  100% {
-    left: 200%;
-  }
+	0% {
+		left: -100%;
+	}
+	100% {
+		left: 200%;
+	}
 }
 
 .VPNavBarAppearance {
-  display: none !important;
+	display: none !important;
 }
 
 .VPHero {
-  padding: 48px 32px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: calc(100vh - var(--vp-nav-height) - 100px) !important;
+	padding: 48px 32px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-height: calc(100vh - var(--vp-nav-height) - 100px) !important;
 }
 
 .VPHero .container {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  margin: 0 auto !important;
-  width: 100% !important;
-  max-width: 1152px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	margin: 0 auto !important;
+	width: 100% !important;
+	max-width: 1152px !important;
 }
 
 .VPHero .main {
-  padding-top: 0 !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+	padding-top: 0 !important;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
 .VPHero .image-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 420px;
-  overflow: visible;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 420px;
+	overflow: visible;
 }
 
 .VPHero .image-bg {
-  width: 480px !important;
-  height: 480px !important;
-  background: radial-gradient(circle,
-      rgba(99, 102, 241, 0.2) 0%,
-      rgba(168, 85, 247, 0.15) 30%,
-      transparent 80%) !important;
-  filter: blur(70px);
-  animation: aurora-pulse 8s ease-in-out infinite alternate;
+	width: 480px !important;
+	height: 480px !important;
+	background: radial-gradient(
+		circle,
+		rgba(99, 102, 241, 0.2) 0%,
+		rgba(168, 85, 247, 0.15) 30%,
+		transparent 80%
+	) !important;
+	filter: blur(70px);
+	animation: aurora-pulse 8s ease-in-out infinite alternate;
 }
 
 @keyframes aurora-pulse {
-  from {
-    opacity: 0.6;
-    transform: scale(1);
-  }
+	from {
+		opacity: 0.6;
+		transform: scale(1);
+	}
 
-  to {
-    opacity: 1;
-    transform: scale(1.1);
-  }
+	to {
+		opacity: 1;
+		transform: scale(1.1);
+	}
 }
 
 .VPHero .VPImage {
-  transform: scale(3);
-  transition: all 1s cubic-bezier(0.25, 1, 0.45, 1);
-  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.25)) drop-shadow(0 0 30px rgba(99, 102, 241, 0.2));
+	transform: scale(3);
+	transition: all 1s cubic-bezier(0.25, 1, 0.45, 1);
+	filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.25)) drop-shadow(0 0 30px rgba(99, 102, 241, 0.2));
 }
 
 .VPHero:hover .VPImage {
-  transform: scale(3) translateY(-15px);
-  filter: drop-shadow(0 35px 70px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 50px rgba(99, 102, 241, 0.3));
+	transform: scale(3) translateY(-15px);
+	filter: drop-shadow(0 35px 70px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 50px rgba(99, 102, 241, 0.3));
 }
 
 @media (max-width: 960px) {
-  .VPHero {
-    padding: 32px 24px !important;
-    min-height: auto !important;
-  }
+	.VPHero {
+		padding: 32px 24px !important;
+		min-height: auto !important;
+	}
 
-  .VPHero .container {
-    flex-direction: column !important;
-  }
+	.VPHero .container {
+		flex-direction: column !important;
+	}
 
-  .VPHero .image-container {
-    min-height: 200px;
-    margin-top: 24px;
-  }
+	.VPHero .image-container {
+		min-height: 200px;
+		margin-top: 24px;
+	}
 
-  .VPHero .VPImage {
-    transform: scale(1.0);
-  }
+	.VPHero .VPImage {
+		transform: scale(1);
+	}
 }
 
-.VPNavScreenAppearance.appearance{
+.VPNavScreenAppearance.appearance {
 	display: none !important;
+}
+
+/* Fix for Annotation [123]: Update quote style in 404 page */
+.NotFound .quote {
+	color: var(--vp-c-brand-1) !important;
+	border-left-color: var(--vp-c-brand-1) !important;
+	font-weight: 500;
+	background-color: var(--vp-c-brand-soft);
+	padding: 12px 16px;
+	border-radius: 4px;
 }

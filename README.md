@@ -4,7 +4,7 @@
   <p><strong>The Eyes of AI, The Hands of Developer.</strong></p>
 
   <p>
-    <a href="./README_zh-CN.md">中文</a> | <strong>English</strong>
+    [<a href="./README_zh-CN.md">中文</a>] | English
   </p>
 
   <p>
@@ -41,12 +41,12 @@ Add the following configuration to your **Claude Desktop** or **Cursor** setting
 
 ```json
 {
-  "mcpServers": {
-    "agentlens": {
-      "command": "npx",
-      "args": ["-y", "@p2k0/agentlens-mcp"]
-    }
-  }
+	"mcpServers": {
+		"agentlens": {
+			"command": "npx",
+			"args": ["-y", "@p2k0/agentlens-mcp"]
+		}
+	}
 }
 ```
 

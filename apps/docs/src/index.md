@@ -1,0 +1,15 @@
+---
+layout: page
+---
+
+<script setup>
+import { onMounted } from 'vue'
+
+onMounted(() => {
+  window.location.replace('/zh/')
+})
+</script>
+
+# Redirecting...
+
+If you are not redirected, [click here](/zh/).

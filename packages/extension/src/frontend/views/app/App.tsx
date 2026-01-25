@@ -1,167 +1,339 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
+import { useInterval, useMount } from 'ahooks'
+import { Toast } from '@/frontend/components/Toast'
 import html2canvas from 'html2canvas'
 import FloatingController from '@/frontend/components/FloatingController/FloatingController'
 import Inspector from '@/frontend/components/Inspector/Inspector'
 import AnnotationLayer from '@/frontend/components/AnnotationLayer/AnnotationLayer'
 import { useAnnotations } from '@/frontend/hooks/useAnnotations'
-import { syncToServer } from '@/frontend/services/sync'
-import { ExtensionEvents } from '@/shared/constants'
-import type { Annotation } from '@/frontend/types'
+import {
+	syncToServer,
+	getSidecarStatus,
+	subscribeToUpdates,
+	sendVerifyResult,
+	fetchFromServer,
+	type SnapshotRequest,
+	type VerifyFixRequest,
+} from '@/frontend/services/sync'
+import {
+	ExtensionEvents,
+	AnnotationStatus,
+	VerificationResult,
+	DEFAULT_SETTINGS,
+	STORAGE_KEY_SETTINGS,
+} from '@/shared/constants'
+import type { Annotation, ServerStatus, SettingsConfig } from '@/frontend/types'
+import { logger } from '@/frontend/utils/logger'
+import en from '@/frontend/locales/en.json'
+import zh from '@/frontend/locales/zh.json'
+
+const locales = { en, zh }
 
 const App: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(true)
-  const [isInspecting, setIsInspecting] = useState(false)
-  const [selectedElement, setSelectedElement] = useState<Element | null>(null)
+	const [isVisible, setIsVisible] = useState(true)
+	const [isInspecting, setIsInspecting] = useState(false)
+	const [selectedElement, setSelectedElement] = useState<Element | null>(null)
+	const [expandedId, setExpandedId] = useState<string | null>(null)
+	const [serverStatus, setServerStatus] = useState<ServerStatus>({ online: false, port: 0 })
+	const [settings, setSettings] = useState<SettingsConfig>(DEFAULT_SETTINGS)
+	const [toastMessage, setToastMessage] = useState<string | null>(null)
 
-  const { annotations, addAnnotation, updateAnnotation, removeAnnotation, clearAll } = useAnnotations()
+	const { annotations, addAnnotation, updateAnnotation, removeAnnotation, clearAll, setAllAnnotations } =
+		useAnnotations()
 
-  useEffect(() => {
-    const handleMessage = (message: { type: string }) => {
-      if (message.type === ExtensionEvents.TOGGLE_TOOLBAR) {
-        setIsVisible((prev) => !prev)
-      }
-    }
+	const t = settings.language === 'zh' ? locales.zh : locales.en
 
-    chrome.runtime.onMessage.addListener(handleMessage)
-    return () => chrome.runtime.onMessage.removeListener(handleMessage)
-  }, [])
+	useEffect(() => {
+		chrome.storage.sync.get([STORAGE_KEY_SETTINGS], (result) => {
+			if (result[STORAGE_KEY_SETTINGS]) {
+				setSettings({ ...DEFAULT_SETTINGS, ...result[STORAGE_KEY_SETTINGS] })
+			}
+		})
 
-  useEffect(() => {
-    const url = window.location.href
-    syncToServer(url, annotations)
-  }, [annotations])
+		const handleStorageChange = (changes: { [key: string]: chrome.storage.StorageChange }) => {
+			if (changes[STORAGE_KEY_SETTINGS]) {
+				setSettings({ ...DEFAULT_SETTINGS, ...changes[STORAGE_KEY_SETTINGS].newValue })
+			}
+		}
+		chrome.storage.onChanged.addListener(handleStorageChange)
+		return () => chrome.storage.onChanged.removeListener(handleStorageChange)
+	}, [])
 
-  const handleElementSelect = useCallback((element: Element) => {
-    setSelectedElement(element)
-    setIsInspecting(false)
-  }, [])
+	useEffect(() => {
+		const handleMessage = (message: { type: string }) => {
+			if (message.type === ExtensionEvents.TOGGLE_TOOLBAR) {
+				logger.info('Toggling toolbar visibility')
+				setIsVisible((prev) => !prev)
+			}
+		}
 
-  const handleAddAnnotation = useCallback(
-    async (comment: string) => {
-      if (!selectedElement) return
+		chrome.runtime.onMessage.addListener(handleMessage)
+		return () => chrome.runtime.onMessage.removeListener(handleMessage)
+	}, [])
 
-      const rect = selectedElement.getBoundingClientRect()
-      const selector = generateSelector(selectedElement)
+	useEffect(() => {
+		const url = globalThis.location.href
 
-      let snapshot = ''
-      try {
-        const canvas = await html2canvas(selectedElement as HTMLElement, {
-          useCORS: true,
-          logging: false,
-          scale: 1,
-          backgroundColor: null,
-        })
-        snapshot = canvas.toDataURL('image/png')
-      } catch (e) {
-        console.error('[AgentLens] Snapshot failed:', e)
-      }
+		syncToServer(url, annotations)
+	}, [annotations, updateAnnotation])
 
-      const annotation: Annotation = {
-        id: `ann_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-        selector,
-        comment,
-        rect: {
-          x: rect.x + window.scrollX,
-          y: rect.y + window.scrollY,
-          width: rect.width,
-          height: rect.height,
-        },
-        cssProperties: getComputedStyles(selectedElement),
-        snapshot,
-        timestamp: Date.now(),
-        resolved: false,
-      }
+	const checkStatus = async () => {
+		const status = await getSidecarStatus()
+		if (status.online !== serverStatus.online) {
+			logger.info(`Server status changed: ${status.online ? 'Online' : 'Offline'} on port ${status.port}`)
+		}
+		setServerStatus(status)
+	}
 
-      addAnnotation(annotation)
-      setSelectedElement(null)
-    },
-    [selectedElement, addAnnotation],
-  )
+	useInterval(checkStatus, 5000)
 
-  const handleCancelSelect = useCallback(() => {
-    setSelectedElement(null)
-  }, [])
+	useMount(() => {
+		checkStatus()
+	})
 
-  return (
-    <>
-      <FloatingController
-        isVisible={isVisible}
-        isInspecting={isInspecting}
-        annotationCount={annotations.length}
-        annotations={annotations}
-        onToggleInspector={() => setIsInspecting((prev) => !prev)}
-        onClearAll={clearAll}
-        onClose={() => setIsVisible(false)}
-        onUpdateAnnotation={updateAnnotation}
-        onRemoveAnnotation={removeAnnotation}
-      />
+	const annotationsRef = useRef(annotations)
+	useEffect(() => {
+		annotationsRef.current = annotations
+	}, [annotations])
 
-      {isInspecting && <Inspector onElementSelect={handleElementSelect} />}
+	useEffect(() => {
+		const unsubscribe = subscribeToUpdates(
+			async () => {
+				const latest = await fetchFromServer(globalThis.location.href)
+				if (latest) {
+					setAllAnnotations(latest)
+				}
+			},
+			async (req: SnapshotRequest) => {
+				if (req.url && globalThis.location.href !== req.url) return
 
-      <AnnotationLayer
-        annotations={annotations}
-        selectedElement={selectedElement}
-        onAddAnnotation={handleAddAnnotation}
-        onUpdateAnnotation={updateAnnotation}
-        onRemoveAnnotation={removeAnnotation}
-        onCancelSelect={handleCancelSelect}
-      />
-    </>
-  )
+				const element = document.querySelector(req.selector)
+
+				if (element) {
+					try {
+						const canvas = await html2canvas(element as HTMLElement, {
+							useCORS: true,
+							logging: false,
+							scale: 1,
+							backgroundColor: null,
+						})
+						const snapshot = canvas.toDataURL('image/png')
+
+						updateAnnotation(req.annotationId, { snapshot })
+					} catch (e) {
+						logger.error('Failed to generate snapshot for remote request:', e)
+					}
+				} else {
+					logger.warn('Snapshot element not found in current DOM:', req.selector)
+				}
+			},
+			async (req: VerifyFixRequest) => {
+				const currentUrl = globalThis.location.href.replace(/\/$/, '')
+				const reqUrl = (req.url || '').replace(/\/$/, '')
+
+				if (reqUrl && currentUrl !== reqUrl) return
+
+				const targetAnn = annotationsRef.current.find((a) => a.id === req.annotationId)
+				const updates: Partial<Annotation> = { status: AnnotationStatus.VERIFY }
+				if (targetAnn?.originalComment) {
+					updates.comment = targetAnn.originalComment
+				}
+
+				updateAnnotation(req.annotationId, updates)
+				setExpandedId(req.annotationId)
+			},
+			(message: string) => {
+				setToastMessage(message)
+			},
+		)
+
+		return () => unsubscribe()
+	}, [updateAnnotation, setAllAnnotations, settings.serverPort])
+
+	const handleElementSelect = useCallback((element: Element) => {
+		logger.info('Element selected by inspector:', element.tagName)
+		setSelectedElement(element)
+		setIsInspecting(false)
+	}, [])
+
+	const handleAddAnnotation = useCallback(
+		async (comment: string) => {
+			if (!selectedElement) return
+
+			const rect = selectedElement.getBoundingClientRect()
+			const selector = generateSelector(selectedElement)
+
+			let snapshot = ''
+			try {
+				const canvas = await html2canvas(selectedElement as HTMLElement, {
+					useCORS: true,
+					logging: false,
+					scale: 1,
+					backgroundColor: null,
+				})
+				snapshot = canvas.toDataURL('image/png')
+			} catch (e) {
+				logger.error('Internal snapshot capture failed during manual add:', e)
+			}
+
+			const annotation: Annotation = {
+				id: `ann_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+				selector,
+				comment,
+				rect: {
+					x: rect.x + window.scrollX,
+					y: rect.y + window.scrollY,
+					width: rect.width,
+					height: rect.height,
+				},
+				cssProperties: getComputedStyles(selectedElement),
+				snapshot,
+				timestamp: Date.now(),
+				resolved: false,
+				status: AnnotationStatus.OPEN,
+			}
+
+			addAnnotation(annotation)
+			setSelectedElement(null)
+		},
+		[selectedElement, addAnnotation],
+	)
+
+	const handleCancelSelect = useCallback(() => {
+		setSelectedElement(null)
+	}, [])
+
+	const handleApproveFix = useCallback(
+		(id: string) => {
+			logger.info('User approved fix locally:', id)
+			sendVerifyResult(id, VerificationResult.SUCCESS, { message: 'User manually verified and approved fix' })
+			removeAnnotation(id)
+			setExpandedId(null)
+		},
+		[removeAnnotation],
+	)
+
+	const handleRejectFix = useCallback(
+		(id: string, feedback?: string) => {
+			logger.info('User rejected fix locally:', id, feedback)
+			const message = feedback ? `User rejected fix, feedback: ${feedback}` : 'User rejected fix (not as expected)'
+			sendVerifyResult(id, VerificationResult.FAILED, { message })
+			const targetAnn = annotations.find((a) => a.id === id)
+			updateAnnotation(id, {
+				status: AnnotationStatus.OPEN,
+				comment: feedback ? `[Feedback] ${feedback}` : undefined,
+				originalComment: targetAnn?.originalComment || targetAnn?.comment,
+			})
+			if (feedback) setToastMessage('Feedback submitted, AI will adjust...')
+		},
+		[annotations, updateAnnotation],
+	)
+
+	return (
+		<>
+			<FloatingController
+				isVisible={isVisible}
+				isInspecting={isInspecting}
+				annotationCount={annotations.length}
+				annotations={annotations}
+				onToggleInspector={() => setIsInspecting((prev) => !prev)}
+				onClearAll={clearAll}
+				onUpdateAnnotation={updateAnnotation}
+				onRemoveAnnotation={removeAnnotation}
+				serverStatus={serverStatus}
+				t={t}
+			/>
+
+			{isInspecting && <Inspector onElementSelect={handleElementSelect} />}
+
+			<AnnotationLayer
+				annotations={annotations}
+				selectedElement={selectedElement}
+				expandedId={expandedId}
+				setExpandedId={setExpandedId}
+				onAddAnnotation={handleAddAnnotation}
+				onUpdateAnnotation={updateAnnotation}
+				onRemoveAnnotation={removeAnnotation}
+				onApproveFix={handleApproveFix}
+				onRejectFix={handleRejectFix}
+				onCancelSelect={handleCancelSelect}
+				t={t.input}
+			/>
+			{toastMessage && <Toast message={toastMessage} onClose={() => setToastMessage(null)} />}
+		</>
+	)
 }
 
 function generateSelector(element: Element): string {
-  if (element.id && !element.id.includes(':') && !/\d{4,}/.test(element.id)) {
-    return `#${CSS.escape(element.id)}`
-  }
+	const idSelector = getIdSelector(element)
+	if (idSelector) {
+		return idSelector
+	}
 
-  const path: string[] = []
-  let current: Element | null = element
+	const path: string[] = []
+	let current: Element | null = element
 
-  while (current && current !== document.documentElement) {
-    let selector = current.tagName.toLowerCase()
+	while (current && current !== document.documentElement) {
+		let selector = current.tagName.toLowerCase()
+		selector += getClassSelector(current)
+		selector += getNthChildSelector(current)
 
-    if (current.className && typeof current.className === 'string') {
-      const classes = current.className.trim().split(/\s+/)
-        .filter(c => c && !c.includes(':') && !c.includes('[') && !c.includes('.'))
-        .slice(0, 1)
+		path.unshift(selector)
+		current = current.parentElement
 
-      if (classes.length > 0) {
-        selector += '.' + CSS.escape(classes[0])
-      }
-    }
+		if (path.length >= 5) break
+	}
 
-    try {
-      const parent = current.parentElement
-      if (parent) {
-        const siblings = Array.from(parent.children).filter(child => child.tagName === (current as Element).tagName)
-        const index = siblings.indexOf(current) + 1
-        selector += `:nth-of-type(${index})`
-      }
-    } catch (e) {
-      void e
-    }
+	return path.join(' > ')
+}
 
-    path.unshift(selector)
-    current = current.parentElement
+function getIdSelector(element: Element): string | null {
+	if (element.id && !element.id.includes(':') && !/\d{4,}/.test(element.id)) {
+		return `#${CSS.escape(element.id)}`
+	}
+	return null
+}
 
-    if (path.length >= 5) break
-  }
+function getClassSelector(element: Element): string {
+	if (element.className && typeof element.className === 'string') {
+		const classes = element.className
+			.trim()
+			.split(/\s+/)
+			.filter((c) => c && !c.includes(':') && !c.includes('[') && !c.includes('.'))
+			.slice(0, 1)
 
-  return path.join(' > ')
+		if (classes.length > 0) {
+			return '.' + CSS.escape(classes[0])
+		}
+	}
+	return ''
+}
+
+function getNthChildSelector(element: Element): string {
+	try {
+		const parent = element.parentElement
+		if (parent) {
+			const siblings = Array.from(parent.children).filter((child) => child.tagName === element.tagName)
+			const index = siblings.indexOf(element) + 1
+			return `:nth-of-type(${index})`
+		}
+	} catch (e) {
+		logger.warn('Error accessing parent element during selector generation:', e)
+	}
+	return ''
 }
 
 function getComputedStyles(element: Element): Record<string, string> {
-  const computed = window.getComputedStyle(element)
-  return {
-    width: computed.width,
-    height: computed.height,
-    padding: computed.padding,
-    margin: computed.margin,
-    fontSize: computed.fontSize,
-    color: computed.color,
-    backgroundColor: computed.backgroundColor,
-  }
+	const computed = globalThis.getComputedStyle(element)
+	return {
+		width: computed.width,
+		height: computed.height,
+		padding: computed.padding,
+		margin: computed.margin,
+		fontSize: computed.fontSize,
+		color: computed.color,
+		backgroundColor: computed.backgroundColor,
+	}
 }
 
 export default App

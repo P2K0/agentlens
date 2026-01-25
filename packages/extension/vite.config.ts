@@ -1,70 +1,35 @@
-import { defineConfig } from 'vite'
+import { crx } from '@crxjs/vite-plugin'
 import react from '@vitejs/plugin-react'
+import { resolve } from 'node:path'
+import { transformerDirectives, transformerVariantGroup } from 'unocss'
 import UnoCSS from 'unocss/vite'
-import { resolve } from 'path'
+import { defineConfig } from 'vite'
+import { manifest } from './src/manifest'
 
 export default defineConfig(() => {
-  const target = process.env.TARGET || 'settings'
-
-  const commonConfig = {
-    resolve: {
-      alias: {
-        '@': resolve(__dirname, './src'),
-      },
-    },
-    plugins: [react(), UnoCSS()],
-    define: {
-      'process.env.NODE_ENV': JSON.stringify('production'),
-    },
-  }
-
-  let rollupOptions = {}
-
-  if (target === 'content') {
-    rollupOptions = {
-      input: {
-        content: resolve(__dirname, 'src/frontend/views/app/main.tsx'),
-      },
-      output: {
-        entryFileNames: 'content.js',
-        format: 'iife',
-        name: 'AgentLensContent',
-        extend: true,
-        inlineDynamicImports: true,
-      },
-    }
-  } else if (target === 'background') {
-    rollupOptions = {
-      input: {
-        background: resolve(__dirname, 'src/backend/index.ts'),
-      },
-      output: {
-        entryFileNames: 'background.js',
-        format: 'iife',
-        name: 'AgentLensBackground',
-        extend: true,
-        inlineDynamicImports: true,
-      },
-    }
-  } else {
-    rollupOptions = {
-      input: {
-        settings: resolve(__dirname, 'src/frontend/views/settings/index.html'),
-      },
-      output: {
-        entryFileNames: '[name].js',
-        chunkFileNames: '[name].js',
-        assetFileNames: '[name].[ext]',
-      },
-    }
-  }
-
-  return {
-    ...commonConfig,
-    build: {
-      outDir: 'dist',
-      emptyOutDir: false,
-      rollupOptions: rollupOptions as import('vite').Rollup.RollupOptions,
-    },
-  }
+	return {
+		resolve: {
+			alias: {
+				'@': resolve(__dirname, './src'),
+			},
+		},
+		plugins: [
+			UnoCSS({
+				transformers: [transformerDirectives(), transformerVariantGroup()],
+			}),
+			react(),
+			crx({ manifest: manifest as unknown }),
+		],
+		css: {
+			preprocessorOptions: {
+				scss: {
+					api: 'modern',
+				},
+			},
+		},
+		build: {
+			outDir: 'dist',
+			rollupOptions: {},
+		},
+	}
 })

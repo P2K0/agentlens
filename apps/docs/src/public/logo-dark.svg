@@ -1,0 +1,29 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad_dark" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00FFFF" />
+      <stop offset="100%" stop-color="#7B2CBF" />
+    </linearGradient>
+    <filter id="glow_dark">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Iris Ring (Gradient Stroke) -->
+  <circle cx="64" cy="64" r="50" stroke="url(#grad_dark)" stroke-width="6" fill="none" filter="url(#glow_dark)" opacity="0.9" />
+
+  <!-- Inner Detail Ring (Thin Cyan) -->
+  <circle cx="64" cy="64" r="38" stroke="#00FFFF" stroke-width="1" fill="none" opacity="0.5" stroke-dasharray="2 4" />
+
+  <!-- Center Core (Dark Fill) -->
+  <circle cx="64" cy="64" r="28" fill="#0F172A" stroke="#7B2CBF" stroke-width="2" />
+
+  <!-- "AI" Text (Center, Glowing) -->
+  <text x="64" y="73" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#00FFFF" text-anchor="middle" letter-spacing="2">AI</text>
+
+  <!-- Lens Glint (Removed) -->
+</svg>

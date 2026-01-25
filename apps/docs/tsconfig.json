@@ -1,23 +1,12 @@
 {
-    "extends": "../../tsconfig.base.json",
-    "compilerOptions": {
-        "moduleResolution": "bundler",
-        "allowImportingTsExtensions": true,
-        "noEmit": true,
-        "baseUrl": ".",
-        "jsx": "preserve"
-    },
-    "include": [
-        ".vitepress/**/*.ts",
-        ".vitepress/**/*.mts",
-        "**/*.ts",
-        "**/*.tsx",
-        "**/*.md"
-    ],
-    "exclude": [
-        "node_modules",
-        "dist",
-        ".vitepress/dist",
-        ".vitepress/cache"
-    ]
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"baseUrl": ".",
+		"jsx": "preserve"
+	},
+	"include": [".vitepress/**/*.ts", ".vitepress/**/*.mts", "**/*.ts", "**/*.tsx", "**/*.md"],
+	"exclude": ["node_modules", "dist", ".vitepress/dist", ".vitepress/cache"]
 }

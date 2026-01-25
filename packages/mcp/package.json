@@ -1,38 +1,43 @@
 {
-  "name": "@p2k0/agentlens-mcp",
-  "version": "1.0.0",
-  "description": "AgentLens MCP Server - Local bridge between browser extension and AI assistants",
-  "author": "p2k0",
-  "license": "Apache-2.0",
-  "homepage": "https://github.com/p2k0/agentlens/tree/main/packages/mcp#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/p2k0/agentlens.git",
-    "directory": "packages/mcp"
-  },
-  "bugs": {
-    "url": "https://github.com/p2k0/agentlens/issues"
-  },
-  "type": "module",
-  "main": "dist/index.js",
-  "bin": {
-    "agentlens-mcp": "./dist/index.js"
-  },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsc --watch",
-    "sidecar": "node dist/sidecar-bin.js",
-    "inspect": "npx @anthropic-ai/mcp-inspector node dist/index.js",
-    "lint": "eslint ."
-  },
-  "dependencies": {
-    "fastmcp": "^3.29.0",
-    "zod": "^3.22.4"
-  }
+	"name": "@p2k0/agentlens-mcp",
+	"version": "1.0.0",
+	"description": "AgentLens MCP Server - Local bridge between browser extension and AI assistants",
+	"author": "p2k0",
+	"license": "Apache-2.0",
+	"homepage": "https://github.com/p2k0/agentlens/tree/main/packages/mcp#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/p2k0/agentlens.git",
+		"directory": "packages/mcp"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"bugs": {
+		"url": "https://github.com/p2k0/agentlens/issues"
+	},
+	"type": "module",
+	"main": "dist/index.js",
+	"bin": {
+		"agentlens-mcp": "./dist/index.js"
+	},
+	"files": [
+		"dist",
+		"*.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"build": "tsc",
+		"start": "node dist/index.js",
+		"dev": "tsc --watch",
+		"sidecar": "node dist/sidecar-bin.js",
+		"inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+		"lint": "eslint ."
+	},
+	"dependencies": {
+		"@hono/node-server": "^1.19.9",
+		"fastmcp": "^3.29.0",
+		"hono": "^4.11.5",
+		"zod": "^3.22.4"
+	}
 }
