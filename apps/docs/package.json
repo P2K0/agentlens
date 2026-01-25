@@ -1,28 +1,28 @@
 {
-  "name": "@p2k0/agentlens-docs",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Documentation for AgentLens ecosystem",
-  "author": "p2k0",
-  "license": "Apache-2.0",
-  "homepage": "https://github.com/p2k0/agentlens/tree/main/apps/docs#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/p2k0/agentlens.git",
-    "directory": "apps/docs"
-  },
-  "bugs": {
-    "url": "https://github.com/p2k0/agentlens/issues"
-  },
-  "type": "module",
-  "scripts": {
-    "dev": "vitepress dev --port 3001",
-    "build": "vitepress build",
-    "preview": "vitepress preview --port 3001"
-  },
-  "dependencies": {
-    "vue": "^3.4.0",
-    "vitepress": "^1.0.0"
-  },
-  "devDependencies": {}
+	"name": "@p2k0/agentlens-docs",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Documentation for AgentLens ecosystem",
+	"author": "p2k0",
+	"license": "Apache-2.0",
+	"homepage": "https://github.com/p2k0/agentlens/tree/main/apps/docs#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/p2k0/agentlens.git",
+		"directory": "apps/docs"
+	},
+	"bugs": {
+		"url": "https://github.com/p2k0/agentlens/issues"
+	},
+	"type": "module",
+	"scripts": {
+		"dev": "vitepress dev --port 3001",
+		"build": "vitepress build",
+		"preview": "vitepress preview --port 3001"
+	},
+	"dependencies": {
+		"vue": "^3.4.0",
+		"vitepress": "^1.0.0"
+	},
+	"devDependencies": {}
 }

@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm build",
-  "outputDirectory": ".vitepress/dist",
-  "framework": "vitepress"
+	"buildCommand": "pnpm build",
+	"outputDirectory": ".vitepress/dist",
+	"framework": "vitepress"
 }

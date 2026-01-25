@@ -88,15 +88,50 @@ body {
 }
 
 .VPFeature {
-  border: none !important;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
   background-color: rgba(255, 255, 255, 0.03) !important;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.VPFeature::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: none;
+  pointer-events: none;
 }
 
 .VPFeature:hover {
   transform: translateY(-5px);
   background-color: rgba(255, 255, 255, 0.06) !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  border-color: var(--vp-c-brand-1) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4),
+              0 0 20px rgba(99, 102, 241, 0.2) !important;
+}
+
+.VPFeature:hover::before {
+  animation: shine 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
 }
 
 .VPNavBarAppearance {
@@ -187,4 +222,8 @@ body {
   .VPHero .VPImage {
     transform: scale(1.0);
   }
+}
+
+.VPNavScreenAppearance.appearance{
+	display: none !important;
 }
