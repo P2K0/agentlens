@@ -35,13 +35,16 @@ jobs:
 
       - name: Zip MCP
         run: |
-          cd packages/mcp && zip -r ../../agentlens-mcp.zip dist package.json README.md README_zh-CN.md || cd packages/mcp && zip -r ../../agentlens-mcp.zip dist package.json README.md
+          VERSION=${GITHUB_REF#refs/tags/@p2k0/agentlens-mcp@}
+          cd packages/mcp
+          zip -r "${{ github.workspace }}/agentlens-mcp-${VERSION}.zip" dist package.json README.md README_zh-CN.md || \
+          zip -r "${{ github.workspace }}/agentlens-mcp-${VERSION}.zip" dist package.json README.md
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-mcp@')
         with:
-          files: agentlens-mcp.zip
+          files: agentlens-mcp-*.zip
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
