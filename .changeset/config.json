@@ -1,15 +1,15 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@3.1.2/schema.json",
-  "changelog": "@changesets/cli/changelog",
-  "commit": false,
-  "fixed": [],
-  "linked": [],
-  "access": "public",
-  "baseBranch": "main",
-  "updateInternalDependencies": "patch",
-  "ignore": ["@p2k0/agentlens-docs", "@p2k0/agentlens-example", "@p2k0/agentlens-mcp"],
-  "privatePackages": {
-    "version": true,
-    "tag": true
-  }
+	"$schema": "https://unpkg.com/@changesets/config@3.1.2/schema.json",
+	"changelog": "@changesets/cli/changelog",
+	"commit": false,
+	"fixed": [],
+	"linked": [],
+	"access": "public",
+	"baseBranch": "main",
+	"updateInternalDependencies": "patch",
+	"ignore": ["@p2k0/agentlens-docs", "@p2k0/agentlens-example"],
+	"privatePackages": {
+		"version": true,
+		"tag": true
+	}
 }

@@ -1,69 +1,74 @@
 {
-  "name": "@p2k0/agentlens",
-  "version": "0.1.0",
-  "private": true,
-  "description": "AI-assisted web development visual feedback toolkit",
-  "author": "p2k0",
-  "license": "Apache-2.0",
-  "homepage": "https://github.com/p2k0/agentlens#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/p2k0/agentlens.git"
-  },
-  "bugs": {
-    "url": "https://github.com/p2k0/agentlens/issues"
-  },
-  "scripts": {
-    "bootstrap": "pnpm i",
-    "build": "pnpm -r build",
-    "build:extension": "pnpm --filter @p2k0/agentlens-extension run build",
-    "build:mcp": "pnpm --filter @p2k0/agentlens-mcp run build",
-    "build:docs": "pnpm --filter @p2k0/agentlens-docs run build",
-    "build:example": "pnpm --filter @p2k0/agentlens-example run build",
-    "dev": "pnpm -r --parallel --filter=!@p2k0/agentlens-mcp dev",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --write .",
-    "release": "pnpm --filter @p2k0/agentlens-mcp run build && changeset publish",
-    "prepare": "husky"
-  },
-  "devDependencies": {
-    "@changesets/cli": "^2.29.8",
-    "@commitlint/cli": "^20.3.1",
-    "@commitlint/config-conventional": "^20.3.1",
-    "@eslint/js": "^9.39.2",
-    "@types/node": "^20.19.30",
-    "@types/react": "^18.3.27",
-    "@types/react-dom": "^18.3.7",
-    "@typescript-eslint/eslint-plugin": "^8.53.1",
-    "@typescript-eslint/parser": "^8.53.1",
-    "eslint": "^9.39.2",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.5",
-    "globals": "^17.1.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "prettier": "^3.8.1",
-    "sharp": "^0.34.5",
-    "typescript": "^5.3.3",
-    "typescript-eslint": "^8.53.1",
-    "unocss": "^0.65.0",
-    "@unocss/webpack": "^0.65.0",
-    "@unocss/vite": "^0.65.0",
-    "@unocss/preset-uno": "^0.65.0",
-    "@unocss/preset-icons": "^0.65.0"
-  },
-  "engines": {
-    "node": ">=18",
-    "pnpm": ">=8"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs}": [
-      "prettier --write",
-      "eslint --fix"
-    ],
-    "*.{json,md,yml,yaml}": [
-      "prettier --write"
-    ]
-  }
+	"name": "@p2k0/agentlens",
+	"version": "0.1.0",
+	"private": true,
+	"description": "AI-assisted web development visual feedback toolkit",
+	"author": "p2k0",
+	"license": "Apache-2.0",
+	"homepage": "https://github.com/p2k0/agentlens#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/p2k0/agentlens.git"
+	},
+	"bugs": {
+		"url": "https://github.com/p2k0/agentlens/issues"
+	},
+	"scripts": {
+		"bootstrap": "pnpm i",
+		"build": "pnpm -r build",
+		"build:extension": "pnpm --filter @p2k0/agentlens-extension run build",
+		"build:mcp": "pnpm --filter @p2k0/agentlens-mcp run build",
+		"build:docs": "pnpm --filter @p2k0/agentlens-docs run build",
+		"build:example": "pnpm --filter @p2k0/agentlens-example run build",
+		"dev": "pnpm -r --parallel dev",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"release": "pnpm --filter @p2k0/agentlens-mcp run build && changeset publish",
+		"prepare": "husky"
+	},
+	"devDependencies": {
+		"@changesets/cli": "^2.29.8",
+		"@commitlint/cli": "^20.3.1",
+		"@commitlint/config-conventional": "^20.3.1",
+		"@eslint/js": "^9.39.2",
+		"@iconify-json/lucide": "^1.2.86",
+		"@types/node": "^20.19.30",
+		"@types/react": "^18.3.27",
+		"@types/react-dom": "^18.3.7",
+		"@typescript-eslint/eslint-plugin": "^8.53.1",
+		"@typescript-eslint/parser": "^8.53.1",
+		"@unocss/preset-icons": "^0.65.0",
+		"@unocss/preset-uno": "^0.65.0",
+		"@unocss/vite": "^0.65.0",
+		"@unocss/webpack": "^0.65.0",
+		"eslint": "^9.39.2",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-prettier": "^5.5.5",
+		"globals": "^17.1.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.2.7",
+		"prettier": "^3.8.1",
+		"sharp": "^0.34.5",
+		"typescript": "^5.3.3",
+		"typescript-eslint": "^8.53.1",
+		"unocss": "^0.65.0"
+	},
+	"engines": {
+		"node": ">=18",
+		"pnpm": ">=8"
+	},
+	"lint-staged": {
+		"*.{js,jsx,ts,tsx,mjs,cjs}": [
+			"prettier --write",
+			"eslint --fix"
+		],
+		"*.{json,md,yml,yaml}": [
+			"prettier --write"
+		]
+	},
+	"dependencies": {
+		"eventsource": "^4.1.0",
+		"node-fetch": "^3.3.2"
+	}
 }
