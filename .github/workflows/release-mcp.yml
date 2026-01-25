@@ -2,8 +2,18 @@ name: Release MCP
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - 'packages/mcp/**'
     tags:
       - '@p2k0/agentlens-mcp@*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '手动指定发布版本号 (例如 v1.0.0)'
+        required: false
+        default: 'manual'
 
 permissions:
   contents: write
@@ -15,18 +25,18 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 9
 
       - name: Use Node.js 18
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 18
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install
 
       - name: Build MCP
         run: |
@@ -34,16 +44,26 @@ jobs:
           pnpm run build
 
       - name: Zip MCP
+        id: zip_mcp
         run: |
-          VERSION=${GITHUB_REF#refs/tags/@p2k0/agentlens-mcp@}
+          if [[ "${{ github.event.inputs.version }}" != "" && "${{ github.event.inputs.version }}" != "manual" ]]; then
+            VERSION="${{ github.event.inputs.version }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION=${GITHUB_REF#refs/tags/@p2k0/agentlens-mcp@}
+          else
+            VERSION="v$(node -p "require('./packages/mcp/package.json').version")"
+          fi
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
           cd packages/mcp
-          zip -r "${{ github.workspace }}/agentlens-mcp-${VERSION}.zip" dist package.json README.md README_zh-CN.md || \
-          zip -r "${{ github.workspace }}/agentlens-mcp-${VERSION}.zip" dist package.json README.md
+          # 打包产物，包含必要文档
+          zip -r "../../agentlens-mcp-${VERSION}.zip" dist package.json README.md README_zh-CN.md || \
+          zip -r "../../agentlens-mcp-${VERSION}.zip" dist package.json README.md
 
       - name: Create Release
-        uses: softprops/action-gh-release@v1
-        if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-mcp@')
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-mcp@') || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         with:
+          tag_name: ${{ steps.zip_mcp.outputs.VERSION }}
           files: agentlens-mcp-*.zip
           generate_release_notes: true
         env:
