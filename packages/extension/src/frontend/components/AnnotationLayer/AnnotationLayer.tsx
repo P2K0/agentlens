@@ -1,8 +1,8 @@
-import React, { useState, useRef, useLayoutEffect } from 'react'
-import { useClickAway } from 'ahooks'
+import React, { useState, useRef, useLayoutEffect, useCallback } from 'react'
+import { useClickAway, useEventListener } from 'ahooks'
 import type { Annotation } from '@/frontend/types'
+import type { I18nType } from '@/frontend/types/i18n'
 import { AnnotationStatus, Z_INDEX, UI_CLASSES, UI_IDS } from '@/shared/constants'
-import en from '@/frontend/locales/en.json'
 import { logger } from '@/frontend/utils/logger'
 
 interface AnnotationLayerProps {
@@ -16,7 +16,7 @@ interface AnnotationLayerProps {
 	expandedId: string | null
 	setExpandedId: (id: string | null) => void
 	onCancelSelect: () => void
-	t: typeof en.input
+	t: I18nType['input']
 }
 
 const VerifyPanel: React.FC<{
@@ -26,7 +26,7 @@ const VerifyPanel: React.FC<{
 	setIsRejecting: (b: boolean) => void
 	onApprove: () => void
 	onReject: (reason?: string) => void
-	t: typeof en.input
+	t: I18nType['input']
 }> = ({ isRejecting, rejectReason, setRejectReason, setIsRejecting, onApprove, onReject, t }) => {
 	if (isRejecting) {
 		return (
@@ -121,7 +121,7 @@ const AnnotationItem: React.FC<{
 	onRemove: () => void
 	onApprove: () => void
 	onReject: (reason?: string) => void
-	t: typeof en.input
+	t: I18nType['input']
 }> = ({
 	ann,
 	index,
@@ -165,120 +165,116 @@ const AnnotationItem: React.FC<{
 		['mousedown'],
 	)
 
-	useLayoutEffect(() => {
-		const updatePosition = () => {
-			if (!bubbleRef.current) return
+	const updatePosition = useCallback(() => {
+		if (!bubbleRef.current) return
 
-			let currentX = 0
-			let currentY = 0
-			let found = false
+		let currentX = 0
+		let currentY = 0
+		let found = false
 
-			try {
-				const target = ann.selector ? document.querySelector(ann.selector) : null
-				if (target) {
-					const rect = target.getBoundingClientRect()
+		try {
+			const target = ann.selector ? document.querySelector(ann.selector) : null
+			if (target) {
+				const rect = target.getBoundingClientRect()
 
-					currentX = rect.right
-					currentY = rect.top
+				currentX = rect.right
+				currentY = rect.top
 
-					if (currentX < 0) currentX = 0
-					if (currentY < 0) currentY = 0
+				if (currentX < 0) currentX = 0
+				if (currentY < 0) currentY = 0
 
-					bubbleRef.current.style.display = 'block'
-					bubbleRef.current.classList.remove('ag-annotation-bubble--ghost')
-					bubbleRef.current.classList.add('ag-annotation-bubble--active')
-					bubbleRef.current.style.transform = `translate(${currentX - 12}px, ${currentY - 12}px)`
-					bubbleRef.current.style.left = '0'
-					bubbleRef.current.style.top = '0'
-					found = true
-				}
-			} catch {
-				// Ignore invalid selector errors
-			}
-
-			if (!found) {
-				currentX = ann.rect.x - window.scrollX + ann.rect.width
-				currentY = ann.rect.y - window.scrollY
 				bubbleRef.current.style.display = 'block'
+				bubbleRef.current.classList.remove('ag-annotation-bubble--ghost')
+				bubbleRef.current.classList.add('ag-annotation-bubble--active')
 				bubbleRef.current.style.transform = `translate(${currentX - 12}px, ${currentY - 12}px)`
 				bubbleRef.current.style.left = '0'
 				bubbleRef.current.style.top = '0'
-				bubbleRef.current.classList.remove('ag-annotation-bubble--active')
-				bubbleRef.current.classList.add('ag-annotation-bubble--ghost')
+				found = true
 			}
-
-			if (isExpanded) {
-				const winW = window.innerWidth
-				const winH = window.innerHeight
-				const PANEL_WIDTH = 320
-				const PANEL_HEIGHT = 220
-
-				const style: React.CSSProperties = {
-					position: 'absolute',
-					margin: 0,
-					width: `${PANEL_WIDTH}px`,
-					zIndex: 100,
-				}
-
-				const spaceRight = winW - currentX
-				const spaceLeft = currentX
-				const spaceBottom = winH - currentY
-
-				let placeLeft = false
-
-				if (spaceRight < PANEL_WIDTH + 20) {
-					if (spaceLeft > spaceRight) {
-						placeLeft = true
-					}
-				}
-
-				if (placeLeft) {
-					style.right = '100%'
-					style.marginRight = '12px'
-
-					const projectedLeft = currentX - 24 - PANEL_WIDTH
-					if (projectedLeft < 10) {
-						style.transform = `translateX(${10 - projectedLeft}px)`
-					}
-				} else {
-					style.left = '100%'
-					style.marginLeft = '12px'
-
-					const projectedRight = currentX + 24 + PANEL_WIDTH
-					if (projectedRight > winW - 10) {
-						style.transform = `translateX(${winW - 10 - projectedRight}px)`
-					}
-				}
-
-				if (spaceBottom < PANEL_HEIGHT + 20) {
-					style.bottom = '0'
-					style.top = 'auto'
-
-					const projectedTop = currentY + 12 - PANEL_HEIGHT
-					if (projectedTop < 10) {
-						const existingTransform = style.transform || ''
-						style.transform = `${existingTransform} translateY(${10 - projectedTop}px)`
-					}
-				} else {
-					style.top = '0'
-					style.marginTop = '0px'
-				}
-
-				setPanelStyle(style)
-			}
+		} catch (e) {
+			logger.error(`Failed to update annotation position: ${e}`)
 		}
 
-		updatePosition()
+		if (!found) {
+			currentX = ann.rect.x - window.scrollX + ann.rect.width
+			currentY = ann.rect.y - window.scrollY
+			bubbleRef.current.style.display = 'block'
+			bubbleRef.current.style.transform = `translate(${currentX - 12}px, ${currentY - 12}px)`
+			bubbleRef.current.style.left = '0'
+			bubbleRef.current.style.top = '0'
+			bubbleRef.current.classList.remove('ag-annotation-bubble--active')
+			bubbleRef.current.classList.add('ag-annotation-bubble--ghost')
+		}
 
-		const handleScroll = () => requestAnimationFrame(updatePosition)
-		window.addEventListener('scroll', handleScroll, true)
-		window.addEventListener('resize', handleScroll)
+		if (isExpanded) {
+			const winW = window.innerWidth
+			const winH = window.innerHeight
+			const PANEL_WIDTH = 320
+			const PANEL_HEIGHT = 220
 
-		return () => {
-			window.removeEventListener('scroll', handleScroll, true)
-			window.removeEventListener('resize', handleScroll)
+			const style: React.CSSProperties = {
+				position: 'absolute',
+				margin: 0,
+				width: `${PANEL_WIDTH}px`,
+				zIndex: 100,
+			}
+
+			const spaceRight = winW - currentX
+			const spaceLeft = currentX
+			const spaceBottom = winH - currentY
+
+			let placeLeft = false
+
+			if (spaceRight < PANEL_WIDTH + 20) {
+				if (spaceLeft > spaceRight) {
+					placeLeft = true
+				}
+			}
+
+			if (placeLeft) {
+				style.right = '100%'
+				style.marginRight = '12px'
+
+				const projectedLeft = currentX - 24 - PANEL_WIDTH
+				if (projectedLeft < 10) {
+					style.transform = `translateX(${10 - projectedLeft}px)`
+				}
+			} else {
+				style.left = '100%'
+				style.marginLeft = '12px'
+
+				const projectedRight = currentX + 24 + PANEL_WIDTH
+				if (projectedRight > winW - 10) {
+					style.transform = `translateX(${winW - 10 - projectedRight}px)`
+				}
+			}
+
+			if (spaceBottom < PANEL_HEIGHT + 20) {
+				style.bottom = '0'
+				style.top = 'auto'
+
+				const projectedTop = currentY + 12 - PANEL_HEIGHT
+				if (projectedTop < 10) {
+					const existingTransform = style.transform || ''
+					style.transform = `${existingTransform} translateY(${10 - projectedTop}px)`
+				}
+			} else {
+				style.top = '0'
+				style.marginTop = '0px'
+			}
+
+			setPanelStyle(style)
 		}
 	}, [ann.selector, ann.rect, isExpanded])
+
+	useLayoutEffect(() => {
+		updatePosition()
+	}, [updatePosition])
+
+	const handleScroll = () => requestAnimationFrame(updatePosition)
+
+	useEventListener('scroll', handleScroll, { capture: true })
+	useEventListener('resize', handleScroll)
 
 	return (
 		<div
@@ -400,7 +396,7 @@ const NewAnnotationEditor: React.FC<{
 	onChange: (val: string) => void
 	onSave: () => void
 	onCancel: () => void
-	t: typeof en.input
+	t: I18nType['input']
 }> = ({ target, comment, onChange, onSave, onCancel, t }) => {
 	const overlayRef = useRef<HTMLDivElement>(null)
 	const inputRef = useRef<HTMLDivElement>(null)

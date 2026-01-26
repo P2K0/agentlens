@@ -9,7 +9,7 @@ import { ConnectionStatus } from '@/frontend/types'
 import { useDraggable } from '@/frontend/hooks/useDraggable'
 import { useExport } from '@/frontend/hooks/useExport'
 import { FLOATING_CONTROLLER_CONFIG, ExtensionEvents, Z_INDEX, UI_CLASSES } from '@/shared/constants'
-import en from '@/frontend/locales/en.json'
+import type { I18nType } from '@/frontend/types/i18n'
 
 interface FloatingControllerProps {
 	isVisible: boolean
@@ -21,7 +21,7 @@ interface FloatingControllerProps {
 	onUpdateAnnotation: (id: string, updates: Partial<Annotation>) => void
 	onRemoveAnnotation: (id: string) => void
 	serverStatus?: ServerStatus
-	t: typeof en
+	t: I18nType
 }
 
 const FloatingController: React.FC<FloatingControllerProps> = ({
@@ -58,6 +58,47 @@ const FloatingController: React.FC<FloatingControllerProps> = ({
 	const buttonRef = useRef<HTMLDivElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)
 
+	const handlePointerMove = (ev: PointerEvent) => {
+		const dx = ev.clientX - dragStartPos.current.x
+		const dy = ev.clientY - dragStartPos.current.y
+
+		if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+			isDragging.current = true
+			if (buttonRef.current) {
+				buttonRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
+			}
+			if (isOpen && panelRef.current) {
+				panelRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
+			}
+		}
+	}
+
+	const handlePointerUp = (ev: PointerEvent) => {
+		const target = ev.currentTarget as HTMLElement
+		target.releasePointerCapture(ev.pointerId)
+		target.removeEventListener('pointermove', handlePointerMove)
+		target.removeEventListener('pointerup', handlePointerUp)
+
+		if (buttonRef.current) buttonRef.current.style.transform = ''
+		if (panelRef.current) panelRef.current.style.transform = ''
+
+		if (isDragging.current) {
+			const dx = ev.clientX - dragStartPos.current.x
+			const dy = ev.clientY - dragStartPos.current.y
+			const finalPos = calculateFinalPosition(dx, dy)
+			logger.debug('Drag ended, new position set:', finalPos)
+			setPosition(finalPos)
+		} else if (isListOpen) {
+			logger.debug('Floating button clicked, closing list panel')
+			setIsListOpen(false)
+		} else {
+			const nextOpen = !isOpen
+			logger.debug('Floating button clicked, toggling main menu:', nextOpen ? 'OPEN' : 'CLOSED')
+			setIsOpen(nextOpen)
+		}
+		isDragging.current = false
+	}
+
 	const handlePointerDown = (e: React.PointerEvent) => {
 		e.stopPropagation()
 		e.preventDefault()
@@ -68,46 +109,6 @@ const FloatingController: React.FC<FloatingControllerProps> = ({
 		isDragging.current = false
 		dragStartPos.current = { x: e.clientX, y: e.clientY }
 		initialBtnPos.current = { ...position }
-
-		const handlePointerMove = (ev: PointerEvent) => {
-			const dx = ev.clientX - dragStartPos.current.x
-			const dy = ev.clientY - dragStartPos.current.y
-
-			if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-				isDragging.current = true
-				if (buttonRef.current) {
-					buttonRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
-				}
-				if (isOpen && panelRef.current) {
-					panelRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
-				}
-			}
-		}
-
-		const handlePointerUp = (ev: PointerEvent) => {
-			target.releasePointerCapture(ev.pointerId)
-			target.removeEventListener('pointermove', handlePointerMove)
-			target.removeEventListener('pointerup', handlePointerUp)
-
-			if (buttonRef.current) buttonRef.current.style.transform = ''
-			if (panelRef.current) panelRef.current.style.transform = ''
-
-			if (isDragging.current) {
-				const dx = ev.clientX - dragStartPos.current.x
-				const dy = ev.clientY - dragStartPos.current.y
-				const finalPos = calculateFinalPosition(dx, dy)
-				logger.debug('Drag ended, new position set:', finalPos)
-				setPosition(finalPos)
-			} else if (isListOpen) {
-				logger.debug('Floating button clicked, closing list panel')
-				setIsListOpen(false)
-			} else {
-				const nextOpen = !isOpen
-				logger.debug('Floating button clicked, toggling main menu:', nextOpen ? 'OPEN' : 'CLOSED')
-				setIsOpen(nextOpen)
-			}
-			isDragging.current = false
-		}
 
 		target.addEventListener('pointermove', handlePointerMove)
 		target.addEventListener('pointerup', handlePointerUp)

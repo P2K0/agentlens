@@ -1,0 +1,146 @@
+{
+	"header": {
+		"badge": "AgentLens 靶场",
+		"title": "UI 视觉缺陷演练中心",
+		"subtitle": "",
+		"description": {
+			"prefix": "汇集常见的 Web 开发",
+			"highlight": "16 类视觉缺陷",
+			"suffix": "。\n启动 AgentLens 以精准捕获并自动修复它们。"
+		},
+		"actions": {
+			"scan": "扫 描",
+			"fix": "修 复"
+		}
+	},
+	"badges": {
+		"a11y": "无障碍",
+		"assets": "资源",
+		"style": "样式",
+		"layout": "布局",
+		"interaction": "交互",
+		"zIndex": "Z-Index",
+		"responsive": "响应式",
+		"event": "事件",
+		"semantics": "语义",
+		"rendering": "渲染",
+		"lhr": "LHR",
+		"contrast": "对比度",
+		"visual": "视觉",
+		"uxPatch": "体验补丁",
+		"ux": "体验"
+	},
+	"cards": {
+		"invisibleButton": {
+			"title": "隐形按钮",
+			"description": "对比度不足导致 UI 元素难以识别。",
+			"buttonText": "提交",
+			"hint": "^ 这是一个按钮",
+			"badgeText": "无障碍"
+		},
+		"missingAssets": {
+			"title": "资源缺失",
+			"description": "图片加载失败时缺少视觉反馈。",
+			"placeholder": "图片加载失败",
+			"badgeText": "资源"
+		},
+		"voidInput": {
+			"title": "幽灵输入框",
+			"description": "过度极简化导致交互边界由于模糊。",
+			"label": "电子邮件地址",
+			"placeholder": "在此输入...",
+			"hint": "↑ 尝试点击上方空白区域",
+			"badgeText": "样式"
+		},
+		"textTruncation": {
+			"title": "文本截断",
+			"description": "固定高度容器切断了溢出的文本。",
+			"header": "产品名称预览",
+			"content": "这是一段非常长的产品描述文本，没有被正确截断，看起来非常不专业。",
+			"badgeText": "布局"
+		},
+		"interactionBlackHole": {
+			"title": "交互黑洞",
+			"description": "“死”按钮，没有点击反馈且光标状态错误。",
+			"buttonText": "立即购买",
+			"badgeText": "交互"
+		},
+		"zIndexTrap": {
+			"title": "Z-Index 陷阱",
+			"description": "由于 Z-Index 错误，下拉内容被背景元素遮挡。",
+			"dropdown": "下拉菜单",
+			"badgeText": "布局"
+		},
+		"ghostLinks": {
+			"title": "幽灵链接",
+			"description": "仅通过颜色区分链接，忽略了色盲用户。",
+			"text": "请阅读我们的",
+			"terms": "服务条款",
+			"and": "和",
+			"privacy": "隐私政策",
+			"period": "。",
+			"badgeText": "无障碍"
+		},
+		"layoutSqueeze": {
+			"title": "布局挤压",
+			"description": "固定像素宽度导致小屏幕上 Flex 容器破损。",
+			"fixedBox": "固定 160px",
+			"hint": "尝试调整浏览器宽度",
+			"badgeText": "响应式"
+		},
+		"clickThrough": {
+			"title": "点击穿透",
+			"description": "遮罩层缺少事件拦截，允许点击下方的按钮。",
+			"buttonText": "底部按钮",
+			"overlayText": "Pointer Events 已禁用",
+			"alert": "点击成功！",
+			"badgeText": "事件"
+		},
+		"semanticConfusion": {
+			"title": "语义混淆",
+			"description": "图标含义与操作矛盾，困扰用户。",
+			"save": "保存设置",
+			"delete": "删除账户",
+			"badgeText": "体验"
+		},
+		"edgeBlur": {
+			"title": "边缘模糊",
+			"description": "由于奇数尺寸或非整数变换导致边缘模糊。",
+			"normal": "正常",
+			"shifted": "像素偏移",
+			"badgeText": "渲染"
+		},
+		"heightJump": {
+			"title": "高度跳变",
+			"description": "内容加载无过渡，导致布局偏移 (CLS)。",
+			"loading": "加载内容中... (CLS 即将到来)",
+			"badgeText": "体验"
+		},
+		"clickNightmare": {
+			"title": "点击噩梦",
+			"description": "交互区域对于触摸/点击目标来说太小。",
+			"notice": "系统通知",
+			"desc": "点击微小的红点关闭。",
+			"badgeText": "无障碍"
+		},
+		"selfDestructBackground": {
+			"title": "自毁背景",
+			"description": "深色模式文字颜色与背景不匹配。",
+			"text": "我打赌你看不清这个。",
+			"badgeText": "对比度"
+		},
+		"alignmentDisaster": {
+			"title": "对齐灾难",
+			"description": "看起来对齐了但像素有偏差，破坏了视觉韵律。",
+			"badgeText": "视觉"
+		},
+		"intuitionTrap": {
+			"title": "直觉陷阱",
+			"description": "高亮危险操作，误导用户直觉。",
+			"cancel": "取消",
+			"confirm": "确认保存",
+			"badgeText": "体验补丁"
+		}
+	},
+	"footer": "AgentLens 靶场 v{version} • 专为高效团队打造"
+}

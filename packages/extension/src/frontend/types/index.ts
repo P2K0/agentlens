@@ -1,4 +1,4 @@
-import { AnnotationStatus, LogLevel } from '@/shared/constants'
+import { AnnotationStatus, Language, LogLevel } from '@/shared/constants'
 
 export enum ConnectionStatus {
 	Connected = 'connected',
@@ -31,12 +31,14 @@ export interface Annotation {
 	resolved: boolean
 	status?: AnnotationStatus
 	originalComment?: string
+	tags?: string[]
 }
 
 export interface SettingsConfig {
 	serverPort: number
-	language: 'en' | 'zh'
+	language: Language
 	logLevel: LogLevel
+	autoReconnect: boolean
 }
 
 export interface SyncPayload {
@@ -51,4 +53,15 @@ export interface StoredData {
 export interface ServerStatus {
 	online: boolean
 	port: number
+}
+
+export interface SnapshotRequest {
+	url: string
+	annotationId: string
+	selector: string
+}
+
+export interface VerifyFixRequest {
+	url: string
+	annotationId: string
 }

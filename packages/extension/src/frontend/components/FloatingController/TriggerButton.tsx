@@ -8,11 +8,7 @@ interface TriggerButtonProps {
 
 const TriggerButton: React.FC<TriggerButtonProps> = ({ isOpen, annotationCount, onClick }) => {
 	return (
-		<button
-			className={`ag-trigger-button ${isOpen ? 'ag-trigger-button--active' : ''}`}
-			onClick={onClick}
-			title="AgentLens"
-		>
+		<button className={`ag-trigger-button ${isOpen ? 'ag-trigger-button--active' : ''}`} onClick={onClick}>
 			<img src={chrome.runtime.getURL('logo.svg')} className="ag-trigger-icon" alt="AgentLens" />
 
 			{annotationCount > 0 && (

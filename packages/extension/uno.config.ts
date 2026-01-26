@@ -41,10 +41,22 @@ export default defineConfig({
 			'cmd-text-normal': '#d1d5db',
 			'cmd-text-bright': '#ffffff',
 			'cmd-accent': '#3b82f6',
+
+			primary: '#0066FF',
+			'primary-hover': '#0052CC',
+			'surface-light': '#ffffff',
+			'surface-dark': '#1c1c1e',
+			'bg-light': '#ffffff',
+			'bg-dark': '#000000',
+			'border-light': '#e5e5e5',
+			'border-dark': '#2c2c2e',
+		},
+		boxShadow: {
+			glow: '0 0 15px -3px rgba(0, 102, 255, 0.4)',
 		},
 		fontFamily: {
 			mono: 'JetBrains Mono, Fira Code, monospace',
-			sans: 'Inter, system-ui, sans-serif',
+			sans: '"PingFang SC", "Inter", "Noto Sans SC", system-ui, sans-serif',
 		},
 	},
 	shortcuts: {

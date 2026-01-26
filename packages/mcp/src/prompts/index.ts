@@ -1,4 +1,5 @@
-import { getUnresolvedAnnotations } from '../services/storage.js'
+import { getUnresolvedAnnotations } from '@/services/storage.js'
+import type { DiagnosePageParams, GenerateFixPlanParams } from '@/types/index.js'
 
 export const diagnosePagePrompt = {
 	name: 'diagnose-page',
@@ -9,8 +10,8 @@ export const diagnosePagePrompt = {
 			description: 'Target Page URL',
 			required: true,
 		},
-	],
-	load: async ({ url }: { url: string }) => {
+	] as const,
+	load: async ({ url }: DiagnosePageParams) => {
 		const annotations = await getUnresolvedAnnotations(url)
 
 		if (annotations.length === 0) {
@@ -70,8 +71,8 @@ export const fixPlanPrompt = {
 			description: 'Target Page URL',
 			required: true,
 		},
-	],
-	load: async ({ url }: { url: string }) => {
+	] as const,
+	load: async ({ url }: GenerateFixPlanParams) => {
 		const annotations = await getUnresolvedAnnotations(url)
 
 		if (annotations.length === 0) {

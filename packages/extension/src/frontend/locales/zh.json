@@ -22,6 +22,12 @@
 	"savingBtn": "处理中...",
 	"savedBtn": "已保存",
 	"resetConfirm": "确认重置：是否恢复默认配置？",
+	"autoReconnect": "自动重连",
+	"autoReconnectDesc": "启动时自动重连",
+	"dataSection": "数据与操作",
+	"exportJson": "导出 JSON",
+	"clearData": "清空",
+	"storageUsed": "已用空间",
 	"controlPanel": {
 		"inspect": "标注",
 		"export": "导出",

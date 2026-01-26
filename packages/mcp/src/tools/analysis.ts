@@ -1,5 +1,7 @@
 import { z } from 'zod'
-import { getUnresolvedAnnotations } from '../services/storage.js'
+import { getUnresolvedAnnotations } from '@/services/storage.js'
+import { AnnotationCategory, AnnotationPriority } from '@/constants/index.js'
+import type { AnalyzeAnnotationsParams, FixPageIssuesParams, AnalyzedAnnotation } from '@/types/index.js'
 
 export const analyzeAnnotationsTool = {
 	name: 'analyze_annotations',
@@ -7,7 +9,7 @@ export const analyzeAnnotationsTool = {
 	parameters: z.object({
 		url: z.string().describe('Target Page URL'),
 	}),
-	execute: async ({ url }: { url: string }) => {
+	execute: async ({ url }: AnalyzeAnnotationsParams) => {
 		const annotations = await getUnresolvedAnnotations(url)
 
 		if (annotations.length === 0) {
@@ -23,22 +25,22 @@ export const analyzeAnnotationsTool = {
 			const lower = comment.toLowerCase()
 
 			if (/bug|crash|broken|fail|error|exception/.test(lower)) {
-				return { category: 'bug', priority: 'high' }
+				return { category: AnnotationCategory.BUG, priority: AnnotationPriority.HIGH }
 			}
 			if (/color|font|size|margin|padding|layout|style|spacing|align/.test(lower)) {
-				return { category: 'ui', priority: 'medium' }
+				return { category: AnnotationCategory.UI, priority: AnnotationPriority.MEDIUM }
 			}
 			if (/experience|interaction|animation|response|slow|lag|ux|flow/.test(lower)) {
-				return { category: 'ux', priority: 'medium' }
+				return { category: AnnotationCategory.UX, priority: AnnotationPriority.MEDIUM }
 			}
 			if (/add|new|want|need|feature|request|wish/.test(lower)) {
-				return { category: 'feature', priority: 'low' }
+				return { category: AnnotationCategory.FEATURE, priority: AnnotationPriority.LOW }
 			}
 
-			return { category: 'other', priority: 'low' }
+			return { category: AnnotationCategory.OTHER, priority: AnnotationPriority.LOW }
 		}
 
-		const analyzed = annotations.map((a: { comment: string; id: string }) => {
+		const analyzed: AnalyzedAnnotation[] = annotations.map((a: { comment: string; id: string }) => {
 			const { category, priority } = categorize(a.comment)
 			return {
 				id: a.id,
@@ -49,11 +51,14 @@ export const analyzeAnnotationsTool = {
 			}
 		})
 
-		const priorityOrder = { high: 0, medium: 1, low: 2 }
+		const priorityOrder = {
+			[AnnotationPriority.HIGH]: 0,
+			[AnnotationPriority.MEDIUM]: 1,
+			[AnnotationPriority.LOW]: 2,
+		}
 		analyzed.sort(
-			(a: { priority: string }, b: { priority: string }) =>
-				priorityOrder[a.priority as keyof typeof priorityOrder] -
-				priorityOrder[b.priority as keyof typeof priorityOrder],
+			(a: AnalyzedAnnotation, b: AnalyzedAnnotation) =>
+				priorityOrder[a.priority as AnnotationPriority] - priorityOrder[b.priority as AnnotationPriority],
 		)
 
 		return JSON.stringify({
@@ -75,7 +80,7 @@ export const fixPageIssuesTool = {
 			.default(true)
 			.describe('Enable auto-analysis mode. If true, aggregates all relevant info for AI.'),
 	}),
-	execute: async ({ url }: { url: string; autoMode?: boolean }) => {
+	execute: async ({ url }: FixPageIssuesParams) => {
 		const annotations = await getUnresolvedAnnotations(url)
 
 		if (annotations.length === 0) {
@@ -110,11 +115,21 @@ export const fixPageIssuesTool = {
 
 		report.push(
 			'---',
-			'**Next Steps**:',
-			'1. Locate relevant components in the codebase using the selector.',
-			'2. If visual context is needed, call `get_annotation_snapshot` to get the snapshot.',
-			'3. After fixing, you **MUST** call `verify_fix` to request page-side verification. This allows the user to manually check the result.',
-			'4. An annotation is only resolved after user confirmation. Do NOT call `resolve_annotation` directly unless purely automated.',
+			'**Next Steps & CRITICAL INSTRUCTIONS**:',
+			'1. **STOP**: Before generating any code or making any changes, you **MUST** present this diagnostic report to the user and ask for permission to proceed with the fixes.',
+			'2. **Confirmation**: Once the user approves, specify which issues you will address first.',
+			'3. **Locate**: Find relevant components in the codebase using the selectors provided.',
+			'4. **Snapshot**: If visual context is needed, use `get_annotation_snapshot`.',
+			'5. **Verify**: After fixing, you **MUST** call `verify_fix` to trigger browser-side user verification. Wait for the user to click "Approve" or "Reject" in the browser.',
+			'6. **Closure**: An annotation is ONLY resolved after the user clicks "Approve" in the browser verification dialog.',
+			'',
+			'> [!CAUTION]',
+			'> **NEVER** call `resolve_annotations` directly after fixing code!',
+			'> The `resolve_annotations` tool is ONLY for administrative cleanup, NOT for marking fixes as complete.',
+			'> If you skip `verify_fix`, the user cannot provide feedback, breaking the feedback loop.',
+			'',
+			'> [!IMPORTANT]',
+			'> Do NOT start fixing until the user says "Go ahead" or similar. Summarize the issues for the user first.',
 		)
 
 		if (annotations.some((a: { snapshot?: string }) => a.snapshot)) {

@@ -1,8 +1,15 @@
-import type { Annotation, SettingsConfig, SyncPayload } from '@/frontend/types'
+import type { Annotation, SettingsConfig, SyncPayload, SnapshotRequest, VerifyFixRequest } from '@/frontend/types'
 import { logger } from '@/frontend/utils/logger'
-import { ApiEndpoints, DEFAULT_SETTINGS, SidecarEvents, STORAGE_KEY_SETTINGS } from '@/shared/constants'
+import {
+	ApiEndpoints,
+	ContentType,
+	DEFAULT_SETTINGS,
+	Network,
+	SidecarEvents,
+	STORAGE_KEY_SETTINGS,
+} from '@/shared/constants'
 
-let cachedBaseUrl = `http://127.0.0.1:${DEFAULT_SETTINGS.serverPort}`
+let cachedBaseUrl = `${Network.HTTP_PROTOCOL}://${Network.LOCALHOST}:${DEFAULT_SETTINGS.serverPort}`
 let isDiscoveryDone = false
 
 let START_PORT = DEFAULT_SETTINGS.serverPort
@@ -12,7 +19,7 @@ chrome.storage.sync.get([STORAGE_KEY_SETTINGS], (result) => {
 	const config = result[STORAGE_KEY_SETTINGS] as SettingsConfig
 	if (config?.serverPort) {
 		START_PORT = config.serverPort
-		cachedBaseUrl = `http://127.0.0.1:${config.serverPort}`
+		cachedBaseUrl = `${Network.HTTP_PROTOCOL}://${Network.LOCALHOST}:${config.serverPort}`
 		logger.debug('Initial server configuration loaded:', cachedBaseUrl)
 	}
 })
@@ -24,7 +31,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 			if (START_PORT !== newConfig.serverPort) {
 				logger.info('Settings updated, resetting discovery with new port:', newConfig.serverPort)
 				START_PORT = newConfig.serverPort
-				cachedBaseUrl = `http://127.0.0.1:${newConfig.serverPort}`
+				cachedBaseUrl = `${Network.HTTP_PROTOCOL}://${Network.LOCALHOST}:${newConfig.serverPort}`
 				isDiscoveryDone = false
 				discoverSidecarUrl()
 			}
@@ -43,7 +50,7 @@ async function discoverSidecarUrl(): Promise<string> {
 	const portsToTry = isCustomPort ? [START_PORT] : Array.from({ length: MAX_PORT_RETRIES }, (_, i) => START_PORT + i)
 
 	for (const port of portsToTry) {
-		const url = `http://127.0.0.1:${port}`
+		const url = `${Network.HTTP_PROTOCOL}://${Network.LOCALHOST}:${port}`
 		try {
 			const controller = new AbortController()
 			const timeoutId = setTimeout(() => controller.abort(), 2000)
@@ -101,7 +108,7 @@ export async function syncToServer(url: string, annotations: Annotation[]): Prom
 		const response = await fetch(`${baseUrl}${ApiEndpoints.SYNC}`, {
 			method: 'POST',
 			headers: {
-				'Content-Type': 'application/json',
+				'Content-Type': ContentType.JSON,
 			},
 			body: JSON.stringify(payload),
 		})
@@ -161,17 +168,6 @@ export async function fetchFromServer(url: string): Promise<Annotation[] | null>
 		logger.error('Error fetching from server:', err)
 		return null
 	}
-}
-
-export interface SnapshotRequest {
-	url: string
-	annotationId: string
-	selector: string
-}
-
-export interface VerifyFixRequest {
-	url: string
-	annotationId: string
 }
 
 export function subscribeToUpdates(
@@ -306,14 +302,14 @@ export async function copyReportToClipboard(url: string, annotations: Annotation
 	await navigator.clipboard.writeText(markdown)
 }
 
-export async function sendVerifyResult(annotationId: string, status: 'success' | 'failed', details?: any) {
+export async function sendVerifyResult(annotationId: string, status: 'success' | 'failed', details?: unknown) {
 	try {
 		const baseUrl = await getBaseUrl()
 		logger.info(`Sending verification result (${status}) for ${annotationId}`)
 
 		await fetch(`${baseUrl}${ApiEndpoints.VERIFY_RESULT}`, {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
+			headers: { 'Content-Type': ContentType.JSON },
 			body: JSON.stringify({ annotationId, status, details }),
 		})
 	} catch (err) {

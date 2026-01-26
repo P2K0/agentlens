@@ -1,0 +1,146 @@
+{
+	"header": {
+		"badge": "AgentLens Target Range",
+		"title": "UI Defect Gallery",
+		"subtitle": "Indigo Version",
+		"description": {
+			"prefix": "Capturing common Web Development ",
+			"highlight": "16 Types of Visual Bugs",
+			"suffix": ".\nLaunch AgentLens to capture and fix them precisely."
+		},
+		"actions": {
+			"scan": "Scan",
+			"fix": "Fix"
+		}
+	},
+	"badges": {
+		"a11y": "A11Y",
+		"assets": "Assets",
+		"style": "Style",
+		"layout": "Layout",
+		"interaction": "Interaction",
+		"zIndex": "Z-Index",
+		"responsive": "Responsive",
+		"event": "Event",
+		"semantics": "Semantics",
+		"rendering": "Rendering",
+		"lhr": "LHR",
+		"contrast": "Contrast",
+		"visual": "Visual",
+		"uxPatch": "UX Patch",
+		"ux": "UX"
+	},
+	"cards": {
+		"invisibleButton": {
+			"title": "Invisible Button",
+			"description": "Insufficient contrast makes UI elements hard to identify.",
+			"buttonText": "Submit",
+			"hint": "^ This is a button",
+			"badgeText": "A11Y"
+		},
+		"missingAssets": {
+			"title": "Missing Assets",
+			"description": "Missing visual feedback when image load fails.",
+			"placeholder": "Image load failed",
+			"badgeText": "Assets"
+		},
+		"voidInput": {
+			"title": "Void Input",
+			"description": "Blurred interaction boundaries caused by excessive minimalism.",
+			"label": "Email Address",
+			"placeholder": "Type here...",
+			"hint": "↑ Try clicking blank area above",
+			"badgeText": "Style"
+		},
+		"textTruncation": {
+			"title": "Text Truncation",
+			"description": "Fixed height container cutting off overflow text.",
+			"header": "Product Name Preview",
+			"content": "This is a very long product description text that is not truncated properly and looks very unprofessional.",
+			"badgeText": "Layout"
+		},
+		"interactionBlackHole": {
+			"title": "Interaction Black Hole",
+			"description": "'Dead' button with no click feedback and wrong cursor state.",
+			"buttonText": "Buy Now",
+			"badgeText": "Interaction"
+		},
+		"zIndexTrap": {
+			"title": "Z-Index Trap",
+			"description": "Dropdown content blocked by background elements due to wrong Z-Index.",
+			"dropdown": "Dropdown",
+			"badgeText": "Layout"
+		},
+		"ghostLinks": {
+			"title": "Ghost Links",
+			"description": "Links distinguished only by color, ignoring color-blind users.",
+			"text": "Please read our",
+			"terms": "Terms of Service",
+			"and": "and",
+			"privacy": "Privacy Policy",
+			"period": ".",
+			"badgeText": "A11Y"
+		},
+		"layoutSqueeze": {
+			"title": "Layout Squeeze",
+			"description": "Fixed pixel width breaks flex container on small screens.",
+			"fixedBox": "Fixed 160px",
+			"hint": "Try resizing browser width",
+			"badgeText": "Responsive"
+		},
+		"clickThrough": {
+			"title": "Click Through",
+			"description": "Overlay missing event interception, allowing clicks on buttons below.",
+			"buttonText": "Bottom Button",
+			"overlayText": "Pointer Events Disabled",
+			"alert": "Clicked successfully!",
+			"badgeText": "Event"
+		},
+		"semanticConfusion": {
+			"title": "Semantic Confusion",
+			"description": "Icon meaning contradicts action, confusing users.",
+			"save": "Save Settings",
+			"delete": "Delete Account",
+			"badgeText": "UX"
+		},
+		"edgeBlur": {
+			"title": "Edge Blur",
+			"description": "Blurry edges due to odd dimensions or non-integer transforms.",
+			"normal": "Normal",
+			"shifted": "Pixel Shifted",
+			"badgeText": "Rendering"
+		},
+		"heightJump": {
+			"title": "Height Jump",
+			"description": "Content loads without transition, causing layout shift.",
+			"loading": "Loading content... (CLS incoming)",
+			"badgeText": "UX"
+		},
+		"clickNightmare": {
+			"title": "Click Nightmare",
+			"description": "Interaction area too small for touch/click target.",
+			"notice": "System Notice",
+			"desc": "Click the tiny red dot to close.",
+			"badgeText": "A11Y"
+		},
+		"selfDestructBackground": {
+			"title": "Self-Destruct Background",
+			"description": "Dark mode text color not matched with background.",
+			"text": "I bet you can't read this.",
+			"badgeText": "Contrast"
+		},
+		"alignmentDisaster": {
+			"title": "Alignment Disaster",
+			"description": "Looks aligned but pixels off, ruining visual rhythm.",
+			"badgeText": "Visual"
+		},
+		"intuitionTrap": {
+			"title": "Intuition Trap",
+			"description": "Highlighting dangerous actions, misleading user intuition.",
+			"cancel": "Cancel",
+			"confirm": "Confirm Save",
+			"badgeText": "UX Patch"
+		}
+	},
+	"footer": "AgentLens Target Range v{version} • Created for High-Performance Teams"
+}

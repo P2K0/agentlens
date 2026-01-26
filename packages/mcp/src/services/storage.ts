@@ -2,10 +2,12 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { type Annotation, type AnnotationStore } from '../types/index.js'
+import { type Annotation, type AnnotationStore } from '@/types/index.js'
+import { logger } from '@/utils/logger.js'
+import { AGENTLENS_DIR_NAME, ANNOTATIONS_FILENAME } from '@/constants/index.js'
 
-const AGENTLENS_DIR = join(homedir(), '.agentlens')
-export const ANNOTATIONS_FILE = join(AGENTLENS_DIR, 'annotations.json')
+const AGENTLENS_DIR = join(homedir(), AGENTLENS_DIR_NAME)
+export const ANNOTATIONS_FILE = join(AGENTLENS_DIR, ANNOTATIONS_FILENAME)
 
 async function ensureDir(): Promise<void> {
 	if (!existsSync(AGENTLENS_DIR)) {
@@ -23,7 +25,8 @@ export async function readAnnotations(): Promise<AnnotationStore> {
 	try {
 		const content = await readFile(ANNOTATIONS_FILE, 'utf-8')
 		return JSON.parse(content) as AnnotationStore
-	} catch {
+	} catch (e) {
+		logger.error('Failed to read annotations file:', e)
 		return {}
 	}
 }

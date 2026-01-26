@@ -6,9 +6,24 @@ export enum ExtensionEvents {
 }
 
 export enum SidecarEvents {
-	UPDATE = 'update',
-	REQUEST_SNAPSHOT = 'request_snapshot',
-	VERIFY_FIX = 'verify_fix',
+	UPDATE = 'sidecar:update',
+	REQUEST_SNAPSHOT = 'sidecar:request_snapshot',
+	VERIFY_FIX = 'sidecar:verify_fix',
+}
+
+export enum ContentType {
+	PNG = 'image/png',
+	JSON = 'application/json',
+}
+
+export enum Network {
+	LOCALHOST = '127.0.0.1',
+	HTTP_PROTOCOL = 'http',
+}
+
+export enum Language {
+	EN = 'en',
+	ZH = 'zh',
 }
 
 export enum AnnotationStatus {
@@ -50,10 +65,16 @@ export enum StorageKeys {
 	ANNOTATIONS = 'agentlens_annotations',
 }
 
-export const DEFAULT_SETTINGS: { serverPort: number; language: 'en' | 'zh'; logLevel: LogLevel } = {
+export const DEFAULT_SETTINGS: {
+	serverPort: number
+	language: Language
+	logLevel: LogLevel
+	autoReconnect: boolean
+} = {
 	serverPort: 6100,
-	language: 'zh',
-	logLevel: LogLevel.NONE,
+	language: Language.ZH,
+	logLevel: LogLevel.ALL,
+	autoReconnect: true,
 }
 
 export const STORAGE_KEY_SETTINGS = StorageKeys.SETTINGS
