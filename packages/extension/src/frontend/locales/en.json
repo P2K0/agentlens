@@ -22,6 +22,12 @@
 	"savingBtn": "Processing...",
 	"savedBtn": "Saved_OK",
 	"resetConfirm": "Verify reset: Restore default configuration?",
+	"autoReconnect": "Auto Reconnect",
+	"autoReconnectDesc": "Reconnect on launch",
+	"dataSection": "Data & Actions",
+	"exportJson": "Export JSON",
+	"clearData": "Clear All",
+	"storageUsed": "Storage Used",
 	"controlPanel": {
 		"inspect": "Inspect",
 		"export": "Export",

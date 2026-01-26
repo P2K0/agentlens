@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import type { Annotation } from '@/frontend/types'
+import type { I18nType } from '@/frontend/types/i18n'
 import { AnnotationStatus, UI_IDS, UI_CLASSES } from '@/shared/constants'
-import en from '@/frontend/locales/en.json'
 import { CloseIcon } from '@/frontend/assets/Icons'
 import { logger } from '@/frontend/utils/logger'
 
@@ -11,7 +11,7 @@ interface AnnotationListPanelProps {
 	onClose: () => void
 	onUpdate: (id: string, updates: Partial<Annotation>) => void
 	onRemove: (id: string) => void
-	t: typeof en.listPanel
+	t: I18nType['listPanel']
 }
 
 const AnnotationListPanel: React.FC<AnnotationListPanelProps> = ({
@@ -111,7 +111,7 @@ const AnnotationListPanel: React.FC<AnnotationListPanelProps> = ({
 				</button>
 			</div>
 
-			<div className="ag-list-content">
+			<div className="ag-list-content" onPointerDown={(e) => e.stopPropagation()}>
 				{annotations.length === 0 ? (
 					<div className="ag-empty-state">{t.empty}</div>
 				) : (

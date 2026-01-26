@@ -12,8 +12,6 @@ import {
 	subscribeToUpdates,
 	sendVerifyResult,
 	fetchFromServer,
-	type SnapshotRequest,
-	type VerifyFixRequest,
 } from '@/frontend/services/sync'
 import {
 	ExtensionEvents,
@@ -21,13 +19,11 @@ import {
 	VerificationResult,
 	DEFAULT_SETTINGS,
 	STORAGE_KEY_SETTINGS,
+	ContentType,
 } from '@/shared/constants'
-import type { Annotation, ServerStatus, SettingsConfig } from '@/frontend/types'
+import type { Annotation, ServerStatus, SettingsConfig, SnapshotRequest, VerifyFixRequest } from '@/frontend/types'
 import { logger } from '@/frontend/utils/logger'
-import en from '@/frontend/locales/en.json'
-import zh from '@/frontend/locales/zh.json'
-
-const locales = { en, zh }
+import { useI18n } from '@/frontend/hooks/useI18n'
 
 const App: React.FC = () => {
 	const [isVisible, setIsVisible] = useState(true)
@@ -41,7 +37,7 @@ const App: React.FC = () => {
 	const { annotations, addAnnotation, updateAnnotation, removeAnnotation, clearAll, setAllAnnotations } =
 		useAnnotations()
 
-	const t = settings.language === 'zh' ? locales.zh : locales.en
+	const t = useI18n(settings.language)
 
 	useEffect(() => {
 		chrome.storage.sync.get([STORAGE_KEY_SETTINGS], (result) => {
@@ -117,7 +113,7 @@ const App: React.FC = () => {
 							scale: 1,
 							backgroundColor: null,
 						})
-						const snapshot = canvas.toDataURL('image/png')
+						const snapshot = canvas.toDataURL(ContentType.PNG)
 
 						updateAnnotation(req.annotationId, { snapshot })
 					} catch (e) {
@@ -128,12 +124,32 @@ const App: React.FC = () => {
 				}
 			},
 			async (req: VerifyFixRequest) => {
-				const currentUrl = globalThis.location.href.replace(/\/$/, '')
-				const reqUrl = (req.url || '').replace(/\/$/, '')
-
-				if (reqUrl && currentUrl !== reqUrl) return
+				// Relaxed URL check: Log warning but don't block if IDs match
+				const currentUrl = globalThis.location.href
+				if (req.url && !currentUrl.includes(req.url.replace(/\/$/, ''))) {
+					logger.warn('Verify request URL mismatch, but proceeding if ID matches:', {
+						current: currentUrl,
+						req: req.url,
+					})
+				}
 
 				const targetAnn = annotationsRef.current.find((a) => a.id === req.annotationId)
+
+				if (!targetAnn) {
+					logger.warn('Received verify verify request for unknown annotation ID (forcing re-fetch):', req.annotationId)
+					// Try to fetch latest from server just in case
+					const latest = await fetchFromServer(globalThis.location.href)
+					if (latest) {
+						setAllAnnotations(latest)
+						const found = latest.find((a) => a.id === req.annotationId)
+						if (found) {
+							updateAnnotation(req.annotationId, { status: AnnotationStatus.VERIFY })
+							setExpandedId(req.annotationId)
+						}
+					}
+					return
+				}
+
 				const updates: Partial<Annotation> = { status: AnnotationStatus.VERIFY }
 				if (targetAnn?.originalComment) {
 					updates.comment = targetAnn.originalComment
@@ -171,7 +187,7 @@ const App: React.FC = () => {
 					scale: 1,
 					backgroundColor: null,
 				})
-				snapshot = canvas.toDataURL('image/png')
+				snapshot = canvas.toDataURL(ContentType.PNG)
 			} catch (e) {
 				logger.error('Internal snapshot capture failed during manual add:', e)
 			}
@@ -219,10 +235,15 @@ const App: React.FC = () => {
 			const message = feedback ? `User rejected fix, feedback: ${feedback}` : 'User rejected fix (not as expected)'
 			sendVerifyResult(id, VerificationResult.FAILED, { message })
 			const targetAnn = annotations.find((a) => a.id === id)
+			const currentTags = targetAnn?.tags || []
+			const newTags = currentTags.filter((t) => t !== 'fixed')
+			if (!newTags.includes('verification-failed')) newTags.push('verification-failed')
+
 			updateAnnotation(id, {
 				status: AnnotationStatus.OPEN,
 				comment: feedback ? `[Feedback] ${feedback}` : undefined,
 				originalComment: targetAnn?.originalComment || targetAnn?.comment,
+				tags: newTags,
 			})
 			if (feedback) setToastMessage('Feedback submitted, AI will adjust...')
 		},

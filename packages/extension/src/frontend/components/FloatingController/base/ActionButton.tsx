@@ -39,30 +39,6 @@ const ActionButton: React.FC<ActionButtonProps> = ({
 			{badge !== undefined && (
 				<BadgeTag
 					className="ag-badge"
-					style={{
-						marginLeft: 'auto',
-						border: 'none',
-						color: 'inherit',
-						pointerEvents: onBadgeClick ? 'auto' : 'none',
-						cursor: onBadgeClick ? 'pointer' : 'default',
-						backgroundColor: onBadgeClick ? '#ef4444' : undefined,
-						padding: onBadgeClick ? '0 8px' : undefined,
-						height: onBadgeClick ? '24px' : undefined,
-						borderRadius: onBadgeClick ? '12px' : undefined,
-						minWidth: onBadgeClick ? '24px' : undefined,
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: 4,
-						fontSize: onBadgeClick ? '12px' : undefined,
-						transition: 'transform 0.2s',
-					}}
-					onMouseEnter={(e: React.MouseEvent<HTMLElement>) =>
-						onBadgeClick && (e.currentTarget.style.transform = 'scale(1.1)')
-					}
-					onMouseLeave={(e: React.MouseEvent<HTMLElement>) =>
-						onBadgeClick && (e.currentTarget.style.transform = 'scale(1)')
-					}
 					onClick={(e: React.MouseEvent<HTMLElement>) => {
 						if (onBadgeClick) {
 							e.stopPropagation()

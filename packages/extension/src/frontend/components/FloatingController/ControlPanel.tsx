@@ -1,6 +1,6 @@
-import { ClearIcon, ExportIcon, InspectIcon } from '@/frontend/assets/Icons'
+import { ClearIcon, ExportIcon, InspectIcon, SettingsIcon } from '@/frontend/assets/Icons'
 import { Logo } from '@/frontend/assets/Logo'
-import en from '@/frontend/locales/en.json'
+import type { I18nType } from '@/frontend/types/i18n'
 import { ConnectionStatus, type ServerStatus } from '@/frontend/types'
 import React from 'react'
 import ActionButton from './base/ActionButton'
@@ -16,7 +16,7 @@ interface ControlPanelProps {
 	onOpenSettings: () => void
 	connectionStatus?: ConnectionStatus
 	serverStatus?: ServerStatus
-	t: typeof en.controlPanel
+	t: I18nType['controlPanel']
 }
 
 const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -27,7 +27,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 	onExportMarkdown,
 	onClearAll,
 	onOpenList,
-	// onOpenSettings,
+	onOpenSettings,
 	connectionStatus,
 	serverStatus,
 	t,
@@ -60,12 +60,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
 				<ActionButton icon={<ExportIcon />} label={t.export} onClick={onExportMarkdown} title={t.tooltipExport} />
 				<ActionButton icon={<ClearIcon />} label={t.clear} onClick={onClearAll} title={t.tooltipClear} />
-				{/* <ActionButton
-					icon={<SettingsIcon />}
-					label={t.settings}
-					onClick={onOpenSettings}
-					title={t.tooltipSettings}
-				/> */}
+				<ActionButton icon={<SettingsIcon />} label={t.settings} onClick={onOpenSettings} title={t.tooltipSettings} />
 			</div>
 		</div>
 	)

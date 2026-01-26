@@ -48,4 +48,7 @@ export const manifest = {
 			description: 'Reload AgentLens Extension (Dev Mode Only)',
 		},
 	},
+	content_security_policy: {
+		extension_pages: "script-src 'self' http://localhost:*; object-src 'self'",
+	},
 }
