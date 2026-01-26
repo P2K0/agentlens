@@ -4,11 +4,12 @@ import { FastMCP } from 'fastmcp'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { startSidecar } from './services/sidecar.js'
-import { getAllStoredUrls } from './services/storage.js'
-import * as tools from './tools/index.js'
-import * as prompts from './prompts/index.js'
-import { logger } from './utils/logger.js'
+import { startSidecar } from '@/services/sidecar.js'
+import { getAllStoredUrls } from '@/services/storage.js'
+import * as tools from '@/tools/index.js'
+import * as prompts from '@/prompts/index.js'
+import { logger } from '@/utils/logger.js'
+import { AGENTLENS_DIR_NAME, SERVER_INFO_FILENAME } from '@/constants/index.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const pkgFn = join(__dirname, '../package.json')
@@ -26,12 +27,12 @@ const port = portIndex >= 0 ? Number.parseInt(args[portIndex + 1]) : undefined
 Object.values(tools).forEach((tool) => {
 	mcp.addTool(tool as Parameters<typeof mcp.addTool>[0])
 })
-logger.info(`Loaded ${Object.keys(tools).length} tools`)
+logger.mcp(`Loaded ${Object.keys(tools).length} tools`)
 
 Object.values(prompts).forEach((prompt) => {
-	mcp.addPrompt(prompt as Parameters<typeof mcp.addPrompt>[0])
+	mcp.addPrompt(prompt as any)
 })
-logger.info(`Loaded ${Object.keys(prompts).length} prompts`)
+logger.mcp(`Loaded ${Object.keys(prompts).length} prompts`)
 
 mcp.addResource({
 	uri: 'agentlens://annotations/list',
@@ -53,10 +54,11 @@ mcp.addResource({
 		try {
 			const { homedir } = await import('node:os')
 			const { join } = await import('node:path')
-			const infoPath = join(homedir(), '.agentlens', 'server_info.json')
+			const infoPath = join(homedir(), AGENTLENS_DIR_NAME, SERVER_INFO_FILENAME)
 			const content = readFileSync(infoPath, 'utf-8')
 			return { text: content }
 		} catch (e) {
+			logger.error('Failed to retrieve server info:', e)
 			return { text: JSON.stringify({ error: 'Server info not available', details: String(e) }) }
 		}
 	},
@@ -68,7 +70,7 @@ mcp.addResource({
 	description: 'Get full raw annotations.json data',
 	mimeType: 'application/json',
 	load: async () => {
-		const { readAnnotations } = await import('./services/storage.js')
+		const { readAnnotations } = await import('@/services/storage.js')
 		const fullStore = await readAnnotations()
 		return { text: JSON.stringify(fullStore, null, 2) }
 	},
@@ -83,7 +85,7 @@ async function main() {
 		logger.error('Failed to start sidecar:', err)
 	})
 
-	logger.info('AgentLens server started with FastMCP')
+	logger.mcp('AgentLens server started with FastMCP')
 }
 
 await main().catch((error) => {
@@ -91,5 +93,5 @@ await main().catch((error) => {
 })
 
 process.on('exit', (code) => {
-	logger.info(`Process exiting with code ${code}`)
+	logger.mcp(`Process exiting with code ${code}`)
 })

@@ -3,12 +3,13 @@ import { existsSync } from 'node:fs'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
-import app from './requestHandler.js'
-import { logger } from '../utils/logger.js'
+import app from '@/services/requestHandler.js'
+import { logger } from '@/utils/logger.js'
+import { DEFAULT_SIDECAR_PORT, AGENTLENS_DIR_NAME, SERVER_INFO_FILENAME } from '@/constants/index.js'
 
-const SIDECAR_PORT = 6100
-const AGENTLENS_DIR = join(homedir(), '.agentlens')
-const SERVER_INFO_FILE = join(AGENTLENS_DIR, 'server_info.json')
+const SIDECAR_PORT = DEFAULT_SIDECAR_PORT
+const AGENTLENS_DIR = join(homedir(), AGENTLENS_DIR_NAME)
+const SERVER_INFO_FILE = join(AGENTLENS_DIR, SERVER_INFO_FILENAME)
 
 export async function startSidecar(startPort: number = SIDECAR_PORT): Promise<void> {
 	logger.info(`[Sidecar] Initializing Hono service...`)

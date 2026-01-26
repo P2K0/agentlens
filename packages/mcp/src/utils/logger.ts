@@ -1,10 +1,4 @@
-export enum LogLevel {
-	DEBUG = 'debug',
-	INFO = 'info',
-	WARN = 'warn',
-	ERROR = 'error',
-	NONE = 'none',
-}
+import { LogLevel } from '@/constants/index.js'
 
 const LEVEL_WEIGHT: Record<LogLevel, number> = {
 	[LogLevel.DEBUG]: 0,
@@ -12,6 +6,7 @@ const LEVEL_WEIGHT: Record<LogLevel, number> = {
 	[LogLevel.WARN]: 2,
 	[LogLevel.ERROR]: 3,
 	[LogLevel.NONE]: 4,
+	[LogLevel.MCP]: 5,
 }
 
 const COLORS = {
@@ -68,6 +63,9 @@ class LoggerService {
 			case LogLevel.INFO:
 				levelColor = COLORS.blue
 				break
+			case LogLevel.MCP:
+				levelColor = COLORS.green
+				break
 			case LogLevel.WARN:
 				levelColor = COLORS.yellow
 				break
@@ -101,6 +99,10 @@ class LoggerService {
 
 	log(...args: unknown[]) {
 		this.info(...args)
+	}
+
+	mcp(...args: unknown[]) {
+		this.formatAndLog(LogLevel.MCP, ...args)
 	}
 }
 

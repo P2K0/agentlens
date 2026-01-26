@@ -1,8 +1,9 @@
 import { z } from 'zod'
-import { getPageAnnotations, readAnnotations } from '../services/storage.js'
-import { broadcastUpdate } from '../services/requestHandler.js'
-import { SidecarEvents, AUDIT_LOG_PREFIX } from '../constants/index.js'
-import type { Annotation } from '../types/index.js'
+import { getPageAnnotations, readAnnotations } from '@/services/storage.js'
+import { broadcastUpdate } from '@/services/requestHandler.js'
+import { SidecarEvents, AuditActions, AUDIT_LOG_PREFIX, SNAPSHOT_TIMEOUT_MS } from '@/constants/index.js'
+import { logger } from '@/utils/logger.js'
+import type { Annotation, GetAnnotationsParams, GetAnnotationSnapshotParams } from '@/types/index.js'
 
 export const getAnnotationsTool = {
 	name: 'get_annotations',
@@ -17,20 +18,10 @@ export const getAnnotationsTool = {
 			.default('json')
 			.describe('Return format: Structured data (json) or human-readable report (markdown)'),
 	}),
-	execute: async ({
-		scope,
-		url,
-		status,
-		format,
-	}: {
-		scope: 'page' | 'project'
-		url?: string
-		status: 'all' | 'open' | 'resolved'
-		format: 'json' | 'markdown'
-	}) => {
+	execute: async ({ scope, url, status, format }: GetAnnotationsParams) => {
 		broadcastUpdate(SidecarEvents.Update, {
 			type: 'audit',
-			action: 'READ_ANNOTATIONS',
+			action: AuditActions.READ_ANNOTATIONS,
 			message: `${AUDIT_LOG_PREFIX}: AI is reading annotation data (Scope: ${scope}, Status: ${status})`,
 		})
 
@@ -115,10 +106,10 @@ export const getAnnotationSnapshotTool = {
 		url: z.string().describe('Page URL'),
 		annotationId: z.string().describe('Annotation ID'),
 	}),
-	execute: async ({ url, annotationId }: { url: string; annotationId: string }) => {
+	execute: async ({ url, annotationId }: GetAnnotationSnapshotParams) => {
 		broadcastUpdate(SidecarEvents.Update, {
 			type: 'audit',
-			action: 'REQUEST_SNAPSHOT',
+			action: AuditActions.REQUEST_SNAPSHOT,
 			message: `${AUDIT_LOG_PREFIX}: AI is requesting visual snapshot for annotation ${annotationId.slice(0, 8)}`,
 		})
 		const annotations = await getPageAnnotations(url)
@@ -129,7 +120,7 @@ export const getAnnotationSnapshotTool = {
 		}
 
 		if (!annotation.snapshot) {
-			console.error(`[MCP] Requesting snapshot for annotation ${annotationId}...`)
+			logger.info(`[MCP] Requesting snapshot for annotation ${annotationId}...`)
 			broadcastUpdate(SidecarEvents.RequestSnapshot, {
 				url,
 				annotationId,
@@ -137,7 +128,7 @@ export const getAnnotationSnapshotTool = {
 			})
 
 			const startTime = Date.now()
-			const TIMEOUT_MS = 10000
+			const TIMEOUT_MS = SNAPSHOT_TIMEOUT_MS
 
 			while (Date.now() - startTime < TIMEOUT_MS) {
 				await new Promise((resolve) => setTimeout(resolve, 500))
