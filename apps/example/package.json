@@ -21,16 +21,16 @@
 		"lint": "next lint"
 	},
 	"dependencies": {
-		"@unocss/preset-attributify": "^66.6.0",
-		"@unocss/preset-icons": "^66.6.0",
-		"@unocss/preset-typography": "^66.6.0",
-		"@unocss/preset-uno": "^0.65.4",
-		"@unocss/webpack": "^0.65.4",
+		"@unocss/preset-attributify": "^66.6.2",
+		"@unocss/preset-icons": "^66.6.2",
+		"@unocss/preset-typography": "^66.6.2",
+		"@unocss/preset-uno": "^66.6.2",
+		"@unocss/webpack": "^66.6.2",
 		"ahooks": "^3.9.6",
-		"lucide-react": "^0.563.0",
-		"next": "^14.0.4",
-		"react": "^18.2.0",
-		"react-dom": "^18.2.0",
-		"unocss": "^66.6.0"
+		"lucide-react": "^0.575.0",
+		"next": "^16.1.6",
+		"react": "^19.2.4",
+		"react-dom": "^19.2.4",
+		"unocss": "^66.6.2"
 	}
 }
