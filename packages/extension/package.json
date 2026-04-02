@@ -21,21 +21,21 @@
 		"lint": "eslint ."
 	},
 	"dependencies": {
-		"ahooks": "^3.9.6",
+		"ahooks": "^3.9.7",
 		"html2canvas": "^1.4.1",
-		"react": "^18.2.0",
-		"react-dom": "^18.2.0"
+		"react": "^19.2.4",
+		"react-dom": "^19.2.4"
 	},
 	"devDependencies": {
-		"@crxjs/vite-plugin": "^2.3.0",
-		"@iconify-json/lucide": "^1.2.86",
-		"@types/chrome": "^0.0.260",
-		"@unocss/preset-icons": "^0.65.4",
-		"@unocss/transformer-directives": "^66.6.0",
-		"@unocss/transformer-variant-group": "^66.6.0",
-		"@vitejs/plugin-react": "^4.2.1",
-		"sass": "^1.97.3",
-		"unocss": "^0.65.4",
-		"vite": "^5.0.10"
+		"@crxjs/vite-plugin": "^2.4.0",
+		"@iconify-json/lucide": "^1.2.101",
+		"@types/chrome": "^0.1.38",
+		"@unocss/preset-icons": "^66.6.7",
+		"@unocss/transformer-directives": "^66.6.7",
+		"@unocss/transformer-variant-group": "^66.6.7",
+		"@vitejs/plugin-react": "^6.0.1",
+		"sass": "^1.98.0",
+		"unocss": "^66.6.7",
+		"vite": "^8.0.3"
 	}
 }
