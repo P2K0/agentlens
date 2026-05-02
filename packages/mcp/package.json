@@ -35,10 +35,10 @@
 		"lint": "eslint ."
 	},
 	"dependencies": {
-		"@hono/node-server": "^1.19.9",
-		"fastmcp": "^3.29.0",
-		"hono": "^4.11.5",
-		"zod": "^3.22.4"
+		"@hono/node-server": "^2.0.1",
+		"fastmcp": "^4.0.1",
+		"hono": "^4.12.16",
+		"zod": "^4.4.2"
 	},
 	"devDependencies": {
 		"tsup": "^8.5.1"
