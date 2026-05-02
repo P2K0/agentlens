@@ -22,15 +22,15 @@ jobs:
   build-mcp:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 9
 
       - name: Use Node.js 18
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: 'pnpm'
@@ -60,7 +60,7 @@ jobs:
           zip -r "../../agentlens-mcp-${VERSION}.zip" dist package.json README.md
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/@p2k0/agentlens-mcp@') || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         with:
           tag_name: ${{ steps.zip_mcp.outputs.VERSION }}
